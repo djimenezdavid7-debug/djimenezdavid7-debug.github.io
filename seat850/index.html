@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi SEAT 850 · Cómo funciona un coche, explicado con uno de 1971</title>
+<meta name="description" content="Tengo 26 años y un SEAT 850 Especial de 1971. Arráncalo, desmóntalo, mira dentro con rayos X y arregla sus averías: así funciona un coche.">
+<meta property="og:title" content="Mi coche tiene 55 años. Yo, 26.">
+<meta property="og:description" content="Cómo funciona un coche, explicado con mi SEAT 850 de 1971. Arráncalo, desmóntalo y arréglalo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Archivo:wght@400;600;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<script src="datos.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{
+  --crema:#F4EAD5; --papel:#FBF4E4; --marron:#4A2C1D; --naranja:#E2702B; --mostaza:#E8A92E;
+  --rojo:#C8442B; --azul:#2C5FA8; --azul-osc:#1D3F73; --verde:#5C7F4E; --gris:#8A7F72;
+  --sombra:6px 6px 0 var(--marron);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--crema);color:var(--marron);font-family:'Archivo',system-ui,sans-serif;line-height:1.5;
+  background-image:radial-gradient(rgba(74,44,29,.06) 1px,transparent 1px);background-size:6px 6px}
+h1,h2,h3{font-family:'Shrikhand',Georgia,serif;font-weight:400;line-height:1.05}
+.mono{font-family:'Courier Prime',monospace}
+a{color:var(--rojo)}
+button{font-family:inherit}
+.oculto{display:none!important}
+
+.franjas{height:28px;background:linear-gradient(var(--mostaza) 0 25%,var(--naranja) 25% 50%,var(--rojo) 50% 75%,var(--marron) 75%)}
+.franjas.fina{height:14px}
+
+/* ---------- portada ---------- */
+.hero{position:relative;overflow:hidden;padding:48px 20px 0;text-align:center;
+  background:repeating-conic-gradient(from 0deg at 50% 115%,#F7DFAE 0 6deg,#F4EAD5 6deg 12deg)}
+.hero .sello{display:inline-block;border:3px solid var(--marron);padding:4px 14px;border-radius:30px;font-weight:800;
+  letter-spacing:.12em;font-size:.78rem;background:var(--papel);transform:rotate(-2deg)}
+.hero h1{font-size:clamp(2.6rem,9vw,5.6rem);margin:18px auto 6px;color:var(--rojo);text-shadow:3px 3px 0 var(--mostaza),6px 6px 0 var(--marron)}
+.hero h1 span{display:block;color:var(--azul)}
+.hero p.sub{max-width:620px;margin:14px auto 0;font-size:1.12rem}
+.hero .arranca{margin-top:18px;font-size:1.15rem;padding:12px 26px}
+.carretera{position:relative;height:250px;margin-top:6px}
+.carretera svg.coche{position:absolute;left:50%;bottom:28px;width:min(560px,92vw);transform:translateX(-50%)}
+.asfalto{position:absolute;left:0;right:0;bottom:0;height:40px;background:#5a4a3e;overflow:hidden}
+.asfalto::before{content:"";position:absolute;top:17px;left:0;width:200%;height:6px;
+  background:repeating-linear-gradient(90deg,var(--mostaza) 0 50px,transparent 50px 110px);animation:linea 1.1s linear infinite;animation-play-state:paused}
+@keyframes linea{to{transform:translateX(-110px)}}
+.rueda-giro{transform-box:fill-box;transform-origin:center;animation:giro .7s linear infinite;animation-play-state:paused}
+@keyframes giro{to{transform:rotate(360deg)}}
+.bote{animation:bote .35s ease-in-out infinite alternate;animation-play-state:paused}
+@keyframes bote{to{transform:translateY(1.5px)}}
+.humo{opacity:0}
+.en-marcha .asfalto::before,.en-marcha .rueda-giro,.en-marcha .bote{animation-play-state:running}
+.en-marcha .humo{animation:humo 1.6s ease-out infinite}
+.en-marcha .humo:nth-child(2){animation-delay:.5s}.en-marcha .humo:nth-child(3){animation-delay:1s}
+.tiembla .bote{animation:temblor .07s linear infinite;animation-play-state:running}
+@keyframes temblor{50%{transform:translate(.8px,-.8px)}}
+@keyframes humo{0%{opacity:.6;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(40px,-14px) scale(1.6)}}
+.polaroid-hero{position:absolute;left:4%;bottom:56px;width:210px;background:#fff;padding:9px 9px 30px;border:3px solid var(--marron);
+  box-shadow:var(--sombra);transform:rotate(-6deg);z-index:2}
+.polaroid-hero img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.polaroid-hero figcaption{font-family:'Courier Prime';font-size:.85rem;position:absolute;bottom:6px;left:0;right:0}
+@media(max-width:900px){.polaroid-hero{position:relative;left:auto;bottom:auto;margin:18px auto 0;width:180px}}
+
+/* ---------- ficha ---------- */
+.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:22px 14px;background:var(--marron);color:var(--crema)}
+.ficha div{border:2px dashed var(--mostaza);padding:8px 14px;border-radius:8px;text-align:center;min-width:120px}
+.ficha b{display:block;font-family:'Shrikhand';font-weight:400;font-size:1.5rem;color:var(--mostaza)}
+.ficha small{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- secciones ---------- */
+main{max-width:1060px;margin:0 auto;padding:0 16px}
+section{padding:56px 0 20px}
+.titulo{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.titulo .num{flex:none;width:58px;height:58px;border-radius:50%;background:var(--naranja);color:var(--papel);display:grid;place-items:center;
+  font-family:'Shrikhand';font-size:1.7rem;border:3px solid var(--marron);box-shadow:3px 3px 0 var(--marron)}
+.titulo h2{font-size:clamp(1.9rem,5vw,2.8rem)}
+.intro{font-size:1.08rem;max-width:760px;margin-bottom:18px}
+.tarjeta{background:var(--papel);border:3px solid var(--marron);border-radius:18px;box-shadow:var(--sombra);padding:20px}
+.dos{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+@media(max-width:820px){.dos{grid-template-columns:1fr}}
+.controles{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.btn{background:var(--mostaza);color:var(--marron);border:3px solid var(--marron);border-radius:40px;padding:9px 18px;font-weight:800;
+  cursor:pointer;box-shadow:3px 3px 0 var(--marron);transition:transform .08s,box-shadow .08s;font-size:.95rem;text-decoration:none;display:inline-block}
+.btn:active,.btn.on{transform:translate(3px,3px);box-shadow:0 0 0 var(--marron)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.rojo{background:var(--rojo);color:var(--papel)}
+.btn.azul{background:var(--azul);color:var(--papel)}
+.btn.verde{background:var(--verde);color:var(--papel)}
+input[type=range]{accent-color:var(--rojo);width:100%}
+.etq{font-weight:800;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase}
+.fase{font-family:'Shrikhand';font-size:1.6rem;min-height:2.2rem}
+.fase-txt{min-height:3.2em}
+svg text{font-family:'Archivo',sans-serif}
+.pista{font-size:.85rem;color:var(--gris);margin-top:6px}
+
+.versus{display:grid;grid-template-columns:1fr 1fr;margin-top:18px;border:3px solid var(--marron);border-radius:14px;overflow:hidden}
+.versus>div{padding:14px 16px}
+.versus .v71{background:#F7DFAE}
+.versus .vhoy{background:#DDE6EE}
+.versus h4{font-family:'Shrikhand';font-weight:400;font-size:1.25rem;margin-bottom:4px}
+.versus .vhoy h4{color:var(--azul-osc)}
+@media(max-width:560px){.versus{grid-template-columns:1fr}}
+.manual{margin-top:14px;padding:10px 14px;border-left:6px solid var(--naranja);background:#FFF8EA;font-size:.95rem}
+.manual b{font-family:'Courier Prime',monospace}
+
+/* foto real dentro de cada sistema */
+.real{margin:22px 0 0;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.real .marco{background:#fff;border:3px solid var(--marron);padding:9px 9px 32px;box-shadow:var(--sombra);transform:rotate(-1.5deg);position:relative;width:min(340px,100%)}
+.real img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.real .marco span{position:absolute;bottom:7px;left:0;right:0;text-align:center;font-family:'Courier Prime';font-size:.9rem}
+.real p{flex:1;min-width:220px;font-size:1rem}
+.real p b{font-family:'Shrikhand';font-weight:400;font-size:1.3rem;display:block;color:var(--azul)}
+
+/* ---------- despiece ---------- */
+#despiece{padding:0;height:330vh;position:relative}
+#despiece .escena{position:sticky;top:46px;height:calc(100vh - 46px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px 16px}
+#despiece svg{width:min(900px,100%);max-height:60vh;overflow:visible}
+#despiece .leyenda{max-width:640px;text-align:center;min-height:6.5em}
+#despiece .leyenda h3{font-size:clamp(1.5rem,4vw,2.3rem);color:var(--rojo)}
+#despiece .barra{width:min(420px,80%);height:8px;border:2px solid var(--marron);border-radius:8px;margin-top:10px;overflow:hidden}
+#despiece .barra i{display:block;height:100%;width:0;background:var(--naranja)}
+.dp-parte{transition:opacity .25s}
+.dp-etq{opacity:0}
+
+/* ---------- rayos X ---------- */
+.xr-caja{position:relative;user-select:none;touch-action:pan-y;border-radius:12px;overflow:hidden;cursor:ew-resize}
+.xr-capa{width:100%;display:block}
+.xr-capa svg,.xr-capa img{width:100%;height:auto;display:block}
+.xr-capa.dos{position:absolute;inset:0}
+.xr-capa.dos img{filter:grayscale(1) invert(1) sepia(1) hue-rotate(170deg) saturate(2.6) brightness(.85) contrast(1.35)}
+.xr-capa.dos::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 4px);pointer-events:none}
+.xr-capa.dos.dibujo{background:#163056}
+.xr-asa{position:absolute;top:0;bottom:0;width:4px;background:var(--mostaza);box-shadow:0 0 0 2px var(--marron);pointer-events:none}
+.xr-asa::after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--mostaza);border:3px solid var(--marron);
+  border-radius:20px;padding:3px 8px;font-size:.75rem;font-weight:800;white-space:nowrap}
+.xr-etq{position:absolute;top:10px;padding:2px 10px;border-radius:12px;font-weight:800;font-size:.75rem;letter-spacing:.08em;border:2px solid var(--marron)}
+.punto{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--naranja);border:3px solid var(--marron);
+  cursor:pointer;transition:opacity .25s,transform .15s;z-index:3;padding:0}
+.punto::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--rojo);animation:latido 1.6s ease-out infinite}
+.punto.activo{background:var(--rojo);transform:scale(1.25)}
+.punto.apagado{opacity:0;pointer-events:none}
+@keyframes latido{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.7)}}
+#rayos-info{margin-top:14px;min-height:96px}
+
+/* ---------- cambio ---------- */
+.palanca{display:grid;grid-template-columns:repeat(3,62px);grid-template-rows:62px 62px;gap:8px;justify-content:start}
+.palanca button{font-family:'Shrikhand';font-size:1.4rem;border-radius:50%}
+.velocimetro{width:100%;max-width:260px}
+
+/* ---------- juego ---------- */
+.taller{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+@media(max-width:820px){.taller{grid-template-columns:1fr}}
+.sintoma{background:var(--marron);color:var(--crema);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.sintoma .fase{color:var(--mostaza);font-size:1.35rem}
+.pruebas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pruebas button,.arreglos button{text-align:left;background:var(--papel);border:3px solid var(--marron);border-radius:12px;padding:8px 12px;
+  font-weight:600;cursor:pointer;font-size:.92rem;box-shadow:2px 2px 0 var(--marron);color:var(--marron)}
+.pruebas button:disabled{background:#e9dcc0;color:var(--gris);box-shadow:none}
+.arreglos{display:grid;gap:8px;margin-top:8px}
+.arreglos button.mal{background:#F2C4B8}
+.arreglos button.bien{background:#CFE3C3}
+.cuaderno{background:#fffdf5;border:3px solid var(--marron);border-radius:12px;padding:14px 16px 14px 34px;min-height:260px;
+  background-image:repeating-linear-gradient(#fffdf5 0 27px,#d9cdb5 27px 28px);position:relative;font-family:'Courier Prime',monospace;font-size:.95rem;line-height:28px}
+.cuaderno::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:2px;background:#e3a6a0}
+.cuaderno h4{font-family:'Shrikhand';font-weight:400;font-size:1.2rem;line-height:28px}
+.cuaderno li{list-style:none}
+.cuaderno li b{color:var(--azul-osc)}
+.contador{font-family:'Courier Prime';text-transform:none;letter-spacing:0}
+.premio{text-align:center;padding:10px}
+.premio .estrellas{font-size:2.6rem;letter-spacing:.2em;color:var(--mostaza);text-shadow:2px 2px 0 var(--marron)}
+
+/* ---------- diario ---------- */
+.linea{position:relative;margin-left:18px;padding-left:34px;border-left:5px dotted var(--marron)}
+.hito{position:relative;margin-bottom:26px}
+.hito::before{content:"";position:absolute;left:-49px;top:4px;width:22px;height:22px;border-radius:50%;background:var(--verde);border:3px solid var(--marron)}
+.hito.ahora::before{background:var(--naranja);animation:latido2 1.4s ease-in-out infinite}
+.hito.pendiente::before{background:var(--papel)}
+.hito.pendiente{opacity:.7}
+@keyframes latido2{50%{transform:scale(1.25)}}
+.hito .fecha{font-family:'Courier Prime';font-size:.85rem;font-weight:700;color:var(--rojo)}
+.hito h3{font-size:1.45rem}
+.hito img{margin-top:8px;width:min(300px,100%);border:3px solid var(--marron);box-shadow:4px 4px 0 var(--marron);transform:rotate(-1deg)}
+
+/* ---------- piezas ---------- */
+.piezas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.pieza{border:3px dashed var(--marron);border-radius:14px;padding:16px;background:var(--papel)}
+.pieza .estado{display:inline-block;font-size:.75rem;font-weight:800;background:var(--mostaza);padding:2px 10px;border-radius:20px;border:2px solid var(--marron)}
+.pieza .visor{height:240px;margin:10px 0;border:3px solid var(--marron);border-radius:10px;background:radial-gradient(#fffaf0,#efe0bf);overflow:hidden;position:relative}
+.pieza .visor canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
+.pieza .visor .aviso{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:14px;font-size:.9rem}
+.pieza img.foto{width:100%;border:3px solid var(--marron);border-radius:10px;margin-top:8px}
+
+/* ---------- motor fijo (llave y sonido) ---------- */
+.mando{position:fixed;right:14px;bottom:14px;z-index:20;display:flex;gap:8px}
+.mando .btn{padding:8px 14px;font-size:.9rem}
+.mando .btn.encendido{background:var(--verde);color:var(--papel)}
+
+footer{margin-top:60px;background:var(--marron);color:var(--crema);text-align:center;padding:34px 16px 70px}
+footer h3{color:var(--mostaza);font-size:2rem;margin-bottom:8px}
+footer a{color:var(--mostaza)}
+.compartir{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:74px;transform:translateX(-50%) translateY(140px);background:var(--marron);color:var(--crema);
+  padding:10px 18px;border-radius:30px;transition:transform .3s,opacity .3s;z-index:30;opacity:0;pointer-events:none;text-align:center}
+.toast.ver{transform:translateX(-50%) translateY(0);opacity:1}
+nav.indice{position:sticky;top:0;z-index:10;background:var(--papel);border-bottom:3px solid var(--marron);overflow-x:auto;white-space:nowrap;padding:8px 10px;height:46px}
+nav.indice a{display:inline-block;margin:0 3px;padding:4px 11px;border-radius:20px;text-decoration:none;color:var(--marron);font-weight:800;font-size:.85rem;border:2px solid transparent}
+nav.indice a:hover{border-color:var(--marron);background:var(--mostaza)}
+
+/* ---------- modo editar puntos ---------- */
+#editor{position:fixed;left:12px;top:60px;z-index:40;background:var(--papel);border:3px solid var(--marron);border-radius:12px;padding:12px;width:250px;box-shadow:var(--sombra);font-size:.85rem}
+#editor button{margin:2px}
+#editor textarea{width:100%;height:150px;font-family:'Courier Prime';font-size:.75rem;margin-top:6px}
+/* ---------- tres puertas ---------- */
+.puertas{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:22px}
+.puerta{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--marron);background:var(--papel);border:3px solid var(--marron);
+  border-radius:18px;padding:12px 20px;box-shadow:5px 5px 0 var(--marron);min-width:180px;transition:transform .1s}
+.puerta:hover{transform:translate(-2px,-2px) rotate(-1deg)}
+.puerta b{font-family:'Shrikhand';font-weight:400;font-size:1.45rem;line-height:1.1}
+.puerta small{font-size:.85rem}
+.puerta.p1{background:#F7DFAE}.puerta.p2{background:#E8C9B8}.puerta.p3{background:#DDE6EE}
+.hero .arranca{font-size:1rem;padding:9px 20px}
+.bloque{margin-top:40px;padding:26px 0 0;border-top:6px double var(--marron)}
+.bloque>.etq{color:var(--rojo);font-size:1rem}
+.bloque>h2{font-size:clamp(2.2rem,6vw,3.4rem);color:var(--azul);text-shadow:3px 3px 0 var(--mostaza)}
+
+/* ---------- recordar ---------- */
+.marcador{position:sticky;top:52px;z-index:6;display:flex;align-items:center;gap:14px;background:var(--marron);color:var(--crema);border-radius:14px;padding:10px 16px;margin-bottom:16px;box-shadow:4px 4px 0 var(--naranja)}
+.marcador .n{font-family:'Shrikhand';font-size:1.8rem;color:var(--mostaza);line-height:1}
+.marcador .tit{flex:1;font-weight:800}
+.marcador .tit small{display:block;font-weight:400;opacity:.85}
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.recuerdo{background:var(--papel);border:3px solid var(--marron);border-radius:14px;padding:14px;box-shadow:4px 4px 0 var(--marron);position:relative;transition:background .2s,transform .15s}
+.recuerdo .ico{font-size:2rem;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#F7DFAE;border:3px solid var(--marron)}
+.recuerdo h3{font-size:1.3rem;margin:8px 0 4px}
+.recuerdo p{font-size:.93rem}
+.recuerdo details{margin-top:6px;font-size:.88rem}
+.recuerdo summary{cursor:pointer;font-weight:800;color:var(--rojo)}
+.recuerdo details p{margin-top:4px}
+.recuerdo .si{margin-top:10px;width:100%}
+.recuerdo.ok{background:#E6EFD9;transform:rotate(-.6deg)}
+.recuerdo.ok .ico{background:var(--verde)}
+.recuerdo.ok::after{content:"ME ACUERDO";position:absolute;top:12px;right:10px;font-weight:800;font-size:.7rem;letter-spacing:.08em;color:var(--verde);border:2px solid var(--verde);padding:2px 6px;border-radius:6px;transform:rotate(6deg)}
+.resultado-r{margin-top:18px;text-align:center}
+@media(max-width:600px){.marcador .tit small{display:none}.marcador{padding:8px 12px}}
+
+/* ---------- arrancar ---------- */
+.lista-grupo{margin-bottom:18px}
+.lista-grupo h3{font-size:1.35rem;margin-bottom:6px}
+.lista-grupo h3 span{font-family:'Courier Prime';font-size:.9rem;color:var(--gris)}
+.paso{display:flex;gap:12px;align-items:flex-start;padding:9px 12px;border:2px solid var(--marron);border-radius:10px;background:var(--papel);margin-bottom:6px;cursor:pointer}
+.paso input{width:22px;height:22px;accent-color:var(--verde);flex:none;margin-top:2px}
+.paso b{display:block}
+.paso small{display:block;font-size:.88rem;opacity:.85}
+.paso.hecho{background:#E6EFD9;text-decoration:line-through;text-decoration-color:rgba(74,44,29,.4)}
+.paso.ojo{border-color:var(--rojo);border-width:3px}
+.progreso{height:16px;border:3px solid var(--marron);border-radius:10px;overflow:hidden;background:var(--papel);margin:8px 0 18px}
+.progreso i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--verde) 0 10px,#6d9160 10px 20px);transition:width .3s}
+.mio{background:var(--marron);color:var(--crema);border-radius:14px;padding:16px 18px;margin-bottom:18px}
+.mio h3{color:var(--mostaza);font-size:1.4rem}
+@media print{
+  body{background:#fff}
+  body>*:not(main),main>section:not(#arrancar),#arrancar .controles,.mando,nav,.toast{display:none!important}
+  main{display:block!important}main.aprender{display:none!important}
+  .paso{break-inside:avoid}.tarjeta{box-shadow:none}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero">
+  <div class="sello">SEAT 850 ESPECIAL · 1971 · AZUL</div>
+  <h1>Mi coche tiene 55 años.<span>Yo, 26.</span></h1>
+  <p class="sub">El primer coche que conduje fue un 850. Años después me compré el mío. Está en restauración y <b>ya arranca</b>.
+    Esta web es para quien se acuerda de los coches de antes, para quien tiene uno parado en el garaje y para quien quiere entender cómo funcionan.</p>
+  <div class="puertas">
+    <a class="puerta p1" href="#recordar"><b>Recordar</b><small>¿Cuántas cosas de antes recuerdas?</small></a>
+    <a class="puerta p2" href="#arrancar"><b>Arrancar el tuyo</b><small>Un clásico que lleva años parado</small></a>
+    <a class="puerta p3" href="#aprender"><b>Aprender</b><small>Cómo funciona por dentro</small></a>
+  </div>
+  <button class="btn rojo arranca" id="hero-llave" style="margin-top:18px">🔑 Arráncalo</button>
+  <figure class="polaroid-hero oculto" id="hero-foto"><img alt="Mi SEAT 850 Especial azul"><figcaption>El mío, de verdad</figcaption></figure>
+  <div class="carretera">
+    <svg class="coche" viewBox="0 0 600 230" aria-label="SEAT 850 azul">
+      <g class="bote"><use href="#coche850"/></g>
+      <g transform="translate(560 150)"><circle class="humo" r="9" fill="#b9ab9a"/><circle class="humo" r="9" fill="#b9ab9a"/><circle class="humo" r="9" fill="#b9ab9a"/></g>
+    </svg>
+    <div class="asfalto"></div>
+  </div>
+</header>
+<div class="franjas"></div>
+
+<div class="ficha">
+  <div><b>843</b><small>cm³</small></div>
+  <div><b>4</b><small>cilindros en línea</small></div>
+  <div><b>Atrás</b><small>motor trasero</small></div>
+  <div><b>≈50</b><small>CV</small></div>
+  <div><b>4</b><small>marchas</small></div>
+  <div><b>0</b><small>líneas de código</small></div>
+</div>
+
+<nav class="indice">
+  <a href="#recordar">¿Cuántas recuerdas?</a><a href="#arrancar">Arrancar un clásico</a><a href="#despiece">Desmóntalo</a><a href="#rayos">Rayos X</a><a href="#motor">Motor</a><a href="#carbu">Carburador</a><a href="#chispa">Encendido</a>
+  <a href="#agua">Refrigeración</a><a href="#cambio">Cambio</a><a href="#frenos">Frenos</a><a href="#juego">Arregla el 850</a>
+  <a href="#diario">Diario</a><a href="#piezas">Piezas</a>
+</nav>
+
+<main>
+<!-- ===================== RECORDAR ===================== -->
+<section id="recordar">
+  <div class="bloque" style="border:0;margin-top:0;padding-top:0"><div class="etq">Para los que lo vivieron</div><h2>¿Cuántas recuerdas?</h2></div>
+  <p class="intro">Cosas que tenía cualquier coche de los 70 y que hoy casi nadie conoce. Toca <b>«Me acuerdo»</b> en las que hayas
+    vivido (o sufrido). Al final, compara tu nota.</p>
+  <div class="marcador"><div class="n" id="rc-n">0/0</div><div class="tit" id="rc-tit">Empieza a tocar<small>Tu nota sale aquí</small></div>
+    <button class="btn" id="rc-comp">Compartir</button></div>
+  <div class="fichas" id="rc-fichas"></div>
+  <div class="resultado-r"><button class="btn" id="rc-borrar" style="font-size:.8rem">↺ Empezar de cero</button></div>
+</section>
+
+<!-- ===================== ARRANCAR UN CLÁSICO PARADO ===================== -->
+<section id="arrancar">
+  <div class="bloque"><div class="etq">Para los que tienen uno</div><h2>Arrancar un clásico que lleva años parado</h2></div>
+  <p class="intro">El error típico: cargar la batería y darle al arranque. Un motor parado mucho tiempo tiene el aceite abajo, la gasolina
+    estropeada y gomas que se han secado. Esta es la lista para hacerlo bien: <b>márcala a medida que avanzas</b> (se queda guardada en tu móvil).</p>
+  <div class="mio oculto" id="ar-mio"><h3>Lo que me pasó a mí</h3><p id="ar-mio-txt"></p></div>
+  <div class="tarjeta">
+    <div class="etq">Tu avance: <span id="ar-n"></span></div>
+    <div class="progreso"><i id="ar-barra"></i></div>
+    <div id="ar-lista"></div>
+    <div class="controles"><button class="btn" id="ar-imprimir">🖨 Imprimir la lista</button><button class="btn" id="ar-borrar">↺ Desmarcar todo</button></div>
+    <p class="pista">Lista orientativa para un coche de carburador y platinos. Lo que diga el manual de taller de tu coche, manda. Los pasos con borde rojo son de seguridad.</p>
+  </div>
+</section>
+
+<!-- ===================== APRENDER ===================== -->
+<section id="aprender" style="padding-bottom:0">
+  <div class="bloque"><div class="etq">Para los curiosos</div><h2>Cómo funciona lo que acabas de recordar</h2></div>
+  <p class="intro">Ahora, mi 850 por dentro: desmóntalo bajando la página, pásale los rayos X, arráncalo y arregla sus averías.</p>
+</section>
+</main>
+
+<!-- ===================== DESPIECE (al bajar) ===================== -->
+<section id="despiece">
+  <div class="escena">
+    <svg viewBox="-20 -40 650 330" id="dp-svg" aria-label="Despiece del SEAT 850">
+      <g class="dp-parte" id="dp-r1"><g transform="translate(126 182)"><use href="#rueda850"/></g>
+        <circle class="dp-etq" cx="126" cy="182" r="38" fill="none" stroke="#E2702B" stroke-width="5" stroke-dasharray="7 5"/>
+        <text class="dp-etq" x="126" y="240" font-size="14" font-weight="800" text-anchor="middle">FRENO EN CADA RUEDA</text></g>
+      <g class="dp-parte" id="dp-r2"><g transform="translate(438 182)"><use href="#rueda850"/></g>
+        <circle class="dp-etq" cx="438" cy="182" r="38" fill="none" stroke="#E2702B" stroke-width="5" stroke-dasharray="7 5"/></g>
+      <g class="dp-parte" id="dp-maletero"><ellipse cx="100" cy="118" rx="38" ry="11" fill="#2b211b"/><ellipse cx="100" cy="116" rx="16" ry="5" fill="#E9E2D3"/>
+        <text class="dp-etq" x="100" y="96" font-size="14" font-weight="800" text-anchor="middle">MALETERO + REPUESTO</text></g>
+      <g class="dp-parte" id="dp-asientos"><path d="M230 150 L230 112 Q232 104 240 104 L256 104 Q262 106 262 114 L262 150 Z M330 150 L330 112 Q332 104 340 104 L356 104 Q362 106 362 114 L362 150 Z" fill="#8A7F72" stroke="#4A2C1D" stroke-width="3"/>
+        <text class="dp-etq" x="296" y="90" font-size="14" font-weight="800" text-anchor="middle">ASIENTOS</text></g>
+      <g class="dp-parte" id="dp-deposito"><rect x="350" y="92" width="80" height="30" rx="8" fill="#E8A92E" stroke="#4A2C1D" stroke-width="3"/>
+        <text class="dp-etq" x="390" y="80" font-size="14" font-weight="800" text-anchor="middle">DEPÓSITO</text></g>
+      <g class="dp-parte" id="dp-cambio"><rect x="398" y="128" width="56" height="30" rx="6" fill="#5C7F4E" stroke="#4A2C1D" stroke-width="3"/>
+        <circle cx="426" cy="143" r="8" fill="#F7DFAE" stroke="#4A2C1D" stroke-width="2"/>
+        <text class="dp-etq" x="426" y="120" font-size="14" font-weight="800" text-anchor="middle">CAMBIO + DIFERENCIAL</text></g>
+      <g class="dp-parte" id="dp-motor"><rect x="452" y="86" width="86" height="66" rx="8" fill="#C8442B" stroke="#4A2C1D" stroke-width="3"/>
+        <g stroke="#4A2C1D" stroke-width="3"><line x1="466" y1="98" x2="466" y2="140"/><line x1="484" y1="98" x2="484" y2="140"/><line x1="502" y1="98" x2="502" y2="140"/><line x1="520" y1="98" x2="520" y2="140"/></g>
+        <rect x="470" y="70" width="30" height="18" rx="4" fill="#E2702B" stroke="#4A2C1D" stroke-width="2.5"/>
+        <rect x="512" y="72" width="22" height="16" rx="3" fill="#2C5FA8" stroke="#4A2C1D" stroke-width="2.5"/>
+        <text class="dp-etq" x="495" y="56" font-size="14" font-weight="800" text-anchor="middle">MOTOR 843 cm³</text></g>
+      <g class="dp-parte" id="dp-carroceria"><use href="#carroceria850"/></g>
+    </svg>
+    <div class="leyenda"><h3 id="dp-tit">Este es mi 850</h3><p id="dp-txt">Baja despacio y lo desmontamos pieza a pieza.</p></div>
+    <div class="barra"><i id="dp-barra"></i></div>
+  </div>
+</section>
+
+<main>
+
+<!-- ===================== RAYOS X ===================== -->
+<section id="rayos">
+  <div class="titulo"><div class="num">X</div><h2>Rayos X a mi 850</h2></div>
+  <p class="intro"><b>Arrastra sobre el coche</b> para pasarle los rayos X y toca los puntos. Lo curioso del 850: <b>el motor va detrás</b>,
+    colgado por detrás del eje trasero, y el maletero va delante.</p>
+  <div class="tarjeta">
+    <div class="xr-caja" id="xr-caja">
+      <div class="xr-capa uno" id="xr-uno"></div>
+      <div class="xr-capa dos" id="xr-dos"></div>
+      <div class="xr-asa" id="xr-asa"></div>
+      <span class="xr-etq" style="left:10px;background:#DDE6EE">RAYOS X</span>
+      <span class="xr-etq" style="right:10px;background:var(--papel)">NORMAL</span>
+    </div>
+    <input type="range" id="xr-rango" min="0" max="100" value="100" aria-label="Rayos X" style="margin-top:12px">
+    <div id="rayos-info" class="manual">Toca un punto naranja.</div>
+  </div>
+</section>
+
+<!-- ===================== MOTOR ===================== -->
+<section id="motor">
+  <div class="titulo"><div class="num">1</div><h2>El motor: 4 tiempos</h2></div>
+  <p class="intro">Un motor de gasolina hace siempre lo mismo, miles de veces por minuto: <b>aspira, aprieta, explota y expulsa</b>.
+    <b>Arrastra la barra</b> para girar el cigüeñal tú mismo, o dale a «Cámara lenta».</p>
+  <div class="tarjeta dos">
+    <svg id="motor-svg" viewBox="0 0 320 380">
+      <rect x="70" y="20" width="180" height="40" rx="6" fill="#8A7F72" stroke="#4A2C1D" stroke-width="3"/>
+      <path d="M20 46 L104 46 L118 62" fill="none" stroke="#5C7F4E" stroke-width="14" stroke-linecap="round" id="m-adm"/>
+      <path d="M300 46 L216 46 L202 62" fill="none" stroke="#8A7F72" stroke-width="14" stroke-linecap="round" id="m-esc"/>
+      <text x="22" y="34" font-size="11" font-weight="800">ADMISIÓN</text>
+      <text x="242" y="34" font-size="11" font-weight="800">ESCAPE</text>
+      <rect x="100" y="60" width="120" height="190" fill="#FBF4E4" stroke="#4A2C1D" stroke-width="4"/>
+      <rect id="m-gas" x="102" y="62" width="116" height="60" fill="#9ec3e8" opacity=".75"/>
+      <g id="m-vadm"><rect x="122" y="40" width="6" height="26" fill="#4A2C1D"/><rect x="110" y="64" width="30" height="6" rx="2" fill="#4A2C1D"/></g>
+      <g id="m-vesc"><rect x="192" y="40" width="6" height="26" fill="#4A2C1D"/><rect x="180" y="64" width="30" height="6" rx="2" fill="#4A2C1D"/></g>
+      <rect x="153" y="6" width="14" height="30" rx="3" fill="#F4EAD5" stroke="#4A2C1D" stroke-width="2.5"/>
+      <rect x="157" y="36" width="6" height="26" fill="#4A2C1D"/>
+      <polygon id="m-chispa" points="160,64 150,84 160,80 156,98 172,74 161,78 168,64" fill="#E8A92E" stroke="#C8442B" stroke-width="2" opacity="0"/>
+      <line id="m-biela" x1="160" y1="150" x2="160" y2="300" stroke="#4A2C1D" stroke-width="12" stroke-linecap="round"/>
+      <g id="m-piston"><rect x="104" y="120" width="112" height="50" rx="6" fill="#2C5FA8" stroke="#4A2C1D" stroke-width="3"/>
+        <line x1="106" y1="132" x2="214" y2="132" stroke="#1D3F73" stroke-width="3"/><line x1="106" y1="140" x2="214" y2="140" stroke="#1D3F73" stroke-width="3"/></g>
+      <circle cx="160" cy="310" r="52" fill="#F7DFAE" stroke="#4A2C1D" stroke-width="3"/>
+      <circle cx="160" cy="310" r="10" fill="#4A2C1D"/>
+      <line id="m-codo" x1="160" y1="310" x2="160" y2="270" stroke="#E2702B" stroke-width="10" stroke-linecap="round"/>
+      <circle id="m-muneq" cx="160" cy="270" r="9" fill="#C8442B" stroke="#4A2C1D" stroke-width="2.5"/>
+      <text x="160" y="375" font-size="11" text-anchor="middle" font-weight="800">CIGÜEÑAL</text>
+    </svg>
+    <div>
+      <div class="etq">Tiempo</div>
+      <div class="fase" id="m-fase">1 · Admisión</div>
+      <p class="fase-txt" id="m-txt">El pistón baja y la válvula de admisión se abre: entra mezcla de aire y gasolina.</p>
+      <label class="etq" for="m-giro">Gira el cigüeñal</label>
+      <input type="range" id="m-giro" min="0" max="719" value="0">
+      <div class="controles"><button class="btn rojo" id="m-play">▶ Cámara lenta</button><span class="mono" id="m-rpm"></span></div>
+      <p style="margin-top:12px;font-size:.95rem">El cigüeñal da <b>dos vueltas</b> por cada explosión. Con 4 cilindros, siempre hay uno empujando.
+        En mi 850 explotan en este orden: <b>1 · 3 · 4 · 2</b>. Al ralentí son unas <b>30 explosiones por segundo</b>: eso es lo que oyes cuando arranca.</p>
+    </div>
+  </div>
+  <div class="real oculto" data-foto="motor"><div class="marco"><img alt="El motor de mi 850"><span>El motor de mi 850</span></div>
+    <p><b>Así es en el mío</b>Tapa trasera abierta: todo lo que ves arriba, en 843 cm³.</p></div>
+  <div class="versus">
+    <div class="v71"><h4>Mi 850 (1971)</h4>843 cm³ y unos 50 CV. Puedes ver y tocar cada pieza: lo que ves en el dibujo es casi lo que hay.</div>
+    <div class="vhoy"><h4>Un coche de hoy</h4>El mismo principio de 4 tiempos, pero con turbo, distribución variable y una centralita que ajusta cada explosión.</div>
+  </div>
+</section>
+
+<!-- ===================== CARBURADOR ===================== -->
+<section id="carbu">
+  <div class="titulo"><div class="num">2</div><h2>El carburador</h2></div>
+  <p class="intro">¿Cómo se mezcla la gasolina con el aire sin ningún ordenador? Con un estrechamiento: el aire acelera al pasar
+    por el <b>venturi</b>, baja la presión y «chupa» la gasolina. <b>Pisa el acelerador</b> y mira (con el motor arrancado, además, lo oyes).</p>
+  <div class="tarjeta dos">
+    <svg id="carbu-svg" viewBox="0 0 320 360">
+      <defs><clipPath id="tubo"><path d="M90 20 L230 20 L230 90 C230 130 200 140 200 170 C200 200 230 210 230 250 L230 330 L90 330 L90 250 C90 210 120 200 120 170 C120 140 90 130 90 90 Z"/></clipPath></defs>
+      <path d="M90 20 L230 20 L230 90 C230 130 200 140 200 170 C200 200 230 210 230 250 L230 330 L90 330 L90 250 C90 210 120 200 120 170 C120 140 90 130 90 90 Z" fill="#FBF4E4" stroke="#4A2C1D" stroke-width="4"/>
+      <g clip-path="url(#tubo)" id="c-particulas"></g>
+      <rect x="248" y="120" width="60" height="90" rx="6" fill="#F7DFAE" stroke="#4A2C1D" stroke-width="3"/>
+      <rect x="251" y="160" width="54" height="47" fill="#E8A92E"/>
+      <text x="278" y="112" font-size="11" text-anchor="middle" font-weight="800">CUBA</text>
+      <path d="M248 190 L200 190 L178 172" fill="none" stroke="#E8A92E" stroke-width="6"/>
+      <g id="c-mariposa" transform="translate(160 270)"><rect x="-68" y="-4" width="136" height="8" rx="3" fill="#4A2C1D"/><circle r="6" fill="#C8442B"/></g>
+      <text x="160" y="14" font-size="11" text-anchor="middle" font-weight="800">AIRE ↓</text>
+      <text x="40" y="175" font-size="11" font-weight="800">VENTURI →</text>
+      <text x="16" y="275" font-size="11" font-weight="800">MARIPOSA →</text>
+      <text x="160" y="352" font-size="11" text-anchor="middle" font-weight="800">↓ A LOS CILINDROS</text>
+    </svg>
+    <div>
+      <label class="etq" for="c-acel">Acelerador</label>
+      <input type="range" id="c-acel" min="0" max="100" value="10">
+      <div class="fase" id="c-fase">Ralentí</div>
+      <p class="fase-txt" id="c-txt">La mariposa casi cerrada: pasa poco aire y el motor gira tranquilo.</p>
+      <p class="pista" id="c-pista">🔑 Arranca el motor (botón de abajo a la derecha) y acelera para oírlo.</p>
+      <div class="manual"><b>Mezcla ideal ≈ 14,7 kg de aire por 1 kg de gasolina.</b> El carburador se acerca a eso «a ojo»:
+        con piezas fijas (surtidores, venturi) calibradas en fábrica.</div>
+    </div>
+  </div>
+  <div class="real oculto" data-foto="carburador"><div class="marco"><img alt="Carburador de mi 850"><span>Mi carburador</span></div>
+    <p><b>Así es en el mío</b>Sin cables ni sensores: solo tubos, surtidores y una mariposa movida por el pedal.</p></div>
+  <div class="versus">
+    <div class="v71"><h4>Mi 850 (1971)</h4>Carburador: física pura. Si va mal, se limpia, se regula con un destornillador y listo.</div>
+    <div class="vhoy"><h4>Un coche de hoy</h4>Inyección electrónica: una centralita lee sensores (oxígeno, temperatura, caudal de aire…) y dosifica la gasolina cientos de veces por segundo.</div>
+  </div>
+</section>
+
+<!-- ===================== ENCENDIDO ===================== -->
+<section id="chispa">
+  <div class="titulo"><div class="num">3</div><h2>La chispa</h2></div>
+  <p class="intro">La batería da 12 voltios, pero una bujía necesita miles. La <b>bobina</b> los multiplica y el <b>distribuidor</b>
+    reparte la chispa a cada cilindro en su momento. Dentro, unos contactos llamados <b>platinos</b> abren y cierran el circuito.</p>
+  <div class="tarjeta dos">
+    <svg id="ch-svg" viewBox="0 0 340 300">
+      <rect x="14" y="40" width="70" height="46" rx="6" fill="#4A2C1D"/><rect x="24" y="32" width="12" height="8" fill="#C8442B"/><rect x="62" y="32" width="12" height="8" fill="#8A7F72"/>
+      <text x="49" y="68" font-size="13" fill="#E8A92E" text-anchor="middle" font-weight="800">12 V</text>
+      <rect x="120" y="30" width="44" height="66" rx="20" fill="#2C5FA8" stroke="#4A2C1D" stroke-width="3"/>
+      <text x="142" y="112" font-size="11" text-anchor="middle" font-weight="800">BOBINA</text>
+      <path d="M84 56 L120 56" stroke="#4A2C1D" stroke-width="4"/>
+      <path d="M164 60 L200 60 L200 120" stroke="#4A2C1D" stroke-width="4" fill="none"/>
+      <circle cx="200" cy="170" r="50" fill="#F7DFAE" stroke="#4A2C1D" stroke-width="4"/>
+      <g id="ch-rotor" transform="translate(200 170)"><rect x="-6" y="-44" width="12" height="44" rx="4" fill="#C8442B"/><circle r="10" fill="#4A2C1D"/></g>
+      <g font-size="12" font-weight="800" text-anchor="middle"><text x="214" y="114">1</text><text x="262" y="174">3</text><text x="200" y="236">4</text><text x="138" y="174">2</text></g>
+      <text x="200" y="252" font-size="11" text-anchor="middle" font-weight="800">DISTRIBUIDOR</text>
+      <g stroke="#4A2C1D" stroke-width="3" fill="none" opacity=".55"><path d="M210 124 C240 90 260 60 290 60"/><path d="M250 166 C268 166 276 160 290 160"/><path d="M212 216 C240 226 262 210 290 210"/><path d="M150 166 C128 120 240 104 290 110"/></g>
+      <g id="ch-bujias" font-size="11" font-weight="800" text-anchor="middle"></g>
+    </svg>
+    <div>
+      <div class="controles"><button class="btn rojo" id="ch-llave">🔑 Gira la llave</button></div>
+      <div class="fase" id="ch-fase" style="margin-top:12px">Motor parado</div>
+      <p class="fase-txt" id="ch-txt">Orden de encendido: 1 · 3 · 4 · 2. Así el cigüeñal recibe empujones repartidos.</p>
+      <div class="manual"><b>Del manual de taller:</b> en el distribuidor están la tapa, el rotor y los platinos. Los platinos se desgastan:
+        se revisan y se ajusta su separación. Es de las averías clásicas cuando un 850 no arranca.</div>
+    </div>
+  </div>
+  <div class="real oculto" data-foto="distribuidor"><div class="marco"><img alt="Distribuidor de mi 850"><span>Mi distribuidor</span></div>
+    <p><b>Así es en el mío</b>Quitas la tapa y ves el rotor y los platinos.</p></div>
+  <div class="versus">
+    <div class="v71"><h4>Mi 850 (1971)</h4>Una bobina para los 4 cilindros, platinos mecánicos y un rotor que gira. Se ajusta a mano.</div>
+    <div class="vhoy"><h4>Un coche de hoy</h4>Una bobina por cilindro y encendido electrónico: la centralita decide el instante exacto de cada chispa. Sin platinos que desgastar.</div>
+  </div>
+</section>
+
+<!-- ===================== REFRIGERACIÓN ===================== -->
+<section id="agua">
+  <div class="titulo"><div class="num">4</div><h2>Que no se caliente</h2></div>
+  <p class="intro">Cada explosión genera muchísimo calor. El 850 se enfría <b>con agua</b>: una bomba la mueve por el motor y un
+    <b>radiador</b> la enfría. El <b>termostato</b> es una válvula que no deja pasar agua al radiador hasta que el motor está caliente.</p>
+  <div class="tarjeta dos">
+    <svg id="ag-svg" viewBox="0 0 340 260">
+      <rect x="20" y="70" width="120" height="110" rx="10" fill="#C8442B" stroke="#4A2C1D" stroke-width="3" id="ag-motor"/>
+      <text x="80" y="130" font-size="14" fill="#FBF4E4" text-anchor="middle" font-weight="800">MOTOR</text>
+      <rect x="230" y="50" width="90" height="150" rx="6" fill="#FBF4E4" stroke="#4A2C1D" stroke-width="3"/>
+      <g stroke="#8A7F72" stroke-width="3">
+        <line x1="240" y1="66" x2="310" y2="66"/><line x1="240" y1="84" x2="310" y2="84"/><line x1="240" y1="102" x2="310" y2="102"/>
+        <line x1="240" y1="120" x2="310" y2="120"/><line x1="240" y1="138" x2="310" y2="138"/><line x1="240" y1="156" x2="310" y2="156"/><line x1="240" y1="174" x2="310" y2="174"/></g>
+      <text x="275" y="218" font-size="11" text-anchor="middle" font-weight="800">RADIADOR</text>
+      <path id="ag-ida" d="M140 90 L215 90 L215 60 L230 60" fill="none" stroke="#2C5FA8" stroke-width="10" stroke-dasharray="12 10"/>
+      <path id="ag-vuelta" d="M230 190 L190 190 L190 165 L140 165" fill="none" stroke="#2C5FA8" stroke-width="10" stroke-dasharray="12 10"/>
+      <path id="ag-corto" d="M140 120 L170 120 L170 150 L140 150" fill="none" stroke="#2C5FA8" stroke-width="8" stroke-dasharray="10 9"/>
+      <circle id="ag-termo" cx="172" cy="90" r="11" fill="#E8A92E" stroke="#4A2C1D" stroke-width="3"/>
+      <text x="182" y="74" font-size="10" text-anchor="middle" font-weight="800">TERMOSTATO</text>
+      <circle cx="190" cy="190" r="10" fill="#5C7F4E" stroke="#4A2C1D" stroke-width="3"/>
+      <text x="190" y="214" font-size="10" text-anchor="middle" font-weight="800">BOMBA</text>
+      <g transform="translate(40 200)"><rect width="100" height="14" rx="7" fill="#FBF4E4" stroke="#4A2C1D" stroke-width="2.5"/>
+        <rect id="ag-barra" x="2" y="2" width="20" height="10" rx="5" fill="#2C5FA8"/></g>
+    </svg>
+    <div>
+      <label class="etq" for="ag-temp">Temperatura del motor</label>
+      <input type="range" id="ag-temp" min="20" max="110" value="20">
+      <div class="fase" id="ag-fase">20 °C · en frío</div>
+      <p class="fase-txt" id="ag-txt">Termostato cerrado: el agua da vueltas solo por el motor, para que se caliente antes.</p>
+      <div class="manual"><b>Del manual de taller:</b> la bomba de agua la mueve una correa junto con la dinamo. Si al apretarla con
+        unos 10 kg cede más de 1–1,5 cm, está floja: patina y el agua circula peor.</div>
+    </div>
+  </div>
+  <div class="real oculto" data-foto="correa"><div class="marco"><img alt="Correa de mi 850"><span>La correa de mi 850</span></div>
+    <p><b>Así es en el mío</b>Una sola correa mueve la dinamo (que carga la batería) y la bomba de agua.</p></div>
+  <div class="versus">
+    <div class="v71"><h4>Mi 850 (1971)</h4>Bomba de agua por correa y termostato. Un termómetro en el cuadro y tus ojos.</div>
+    <div class="vhoy"><h4>Un coche de hoy</h4>Bombas y ventiladores eléctricos controlados por la centralita, y un aviso en la pantalla antes de que pase nada.</div>
+  </div>
+</section>
+
+<!-- ===================== CAMBIO ===================== -->
+<section id="cambio">
+  <div class="titulo"><div class="num">5</div><h2>El cambio de marchas</h2></div>
+  <p class="intro">El motor gira rápido pero con poca fuerza. Las marchas son <b>engranajes</b>: en primera, mucha fuerza y poca
+    velocidad; en cuarta, al revés. El <b>embrague</b> separa el motor de las ruedas para poder cambiar. Mete una marcha:</p>
+  <div class="tarjeta dos">
+    <svg id="cb-svg" viewBox="0 0 340 250">
+      <g id="cb-g1" transform="translate(110 120)"></g>
+      <g id="cb-g2" transform="translate(230 120)"></g>
+      <text x="110" y="232" font-size="11" text-anchor="middle" font-weight="800">MOTOR</text>
+      <text x="230" y="232" font-size="11" text-anchor="middle" font-weight="800">→ RUEDAS</text>
+      <text id="cb-emb" x="170" y="24" font-size="13" text-anchor="middle" font-weight="800" fill="#C8442B"></text>
+    </svg>
+    <div>
+      <div class="palanca">
+        <button class="btn" data-m="1">1</button><button class="btn" data-m="3">3</button><span></span>
+        <button class="btn" data-m="2">2</button><button class="btn" data-m="4">4</button><button class="btn" data-m="0" style="font-size:1rem">N</button>
+      </div>
+      <div class="controles"><button class="btn rojo" id="cb-embrague">Pisar embrague (mantén)</button></div>
+      <svg class="velocimetro" viewBox="0 0 200 120" style="margin-top:12px">
+        <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#4A2C1D" stroke-width="6"/>
+        <g font-size="10" font-weight="800" text-anchor="middle"><text x="22" y="114">0</text><text x="100" y="14">60</text><text x="178" y="114">120</text></g>
+        <line id="cb-aguja" x1="100" y1="100" x2="100" y2="34" stroke="#C8442B" stroke-width="5" stroke-linecap="round" transform="rotate(-90 100 100)"/>
+        <circle cx="100" cy="100" r="8" fill="#4A2C1D"/>
+      </svg>
+      <p class="fase-txt" id="cb-txt">Punto muerto: el motor gira, pero no mueve las ruedas.</p>
+      <p class="mono" style="font-size:.8rem">Velocidades orientativas.</p>
+    </div>
+  </div>
+  <div class="real oculto" data-foto="cambio"><div class="marco"><img alt="Palanca de cambios de mi 850"><span>Mi palanca de cambios</span></div>
+    <p><b>Así es en el mío</b>4 marchas y marcha atrás, con la palanca en el suelo.</p></div>
+  <div class="versus">
+    <div class="v71"><h4>Mi 850 (1971)</h4>4 marchas, palanca al suelo y embrague con tu pie izquierdo. El cambio y el diferencial van juntos, delante del motor.</div>
+    <div class="vhoy"><h4>Un coche de hoy</h4>6 marchas manuales o automáticos de 8 o más, que cambian solos en milisegundos. En los eléctricos, a menudo una sola marcha.</div>
+  </div>
+</section>
+
+<!-- ===================== FRENOS ===================== -->
+<section id="frenos">
+  <div class="titulo"><div class="num">6</div><h2>Frenar</h2></div>
+  <p class="intro">Al pisar el pedal, empujas líquido por unos tubos (<b>frenos hidráulicos</b>) y ese líquido aprieta algo contra
+    la rueda. Hay dos formas: <b>tambor</b> (unas zapatas se abren por dentro) y <b>disco</b> (unas pastillas pellizcan un disco).
+    Mantén pulsado el pedal:</p>
+  <div class="tarjeta dos">
+    <svg id="fr-svg" viewBox="0 0 340 200">
+      <g transform="translate(90 100)">
+        <g id="fr-tambor-gira"><circle r="72" fill="#8A7F72" stroke="#4A2C1D" stroke-width="4"/><circle r="62" fill="#F7DFAE"/>
+          <line x1="0" y1="-70" x2="0" y2="-62" stroke="#4A2C1D" stroke-width="4"/><line x1="0" y1="70" x2="0" y2="62" stroke="#4A2C1D" stroke-width="4"/></g>
+        <path id="fr-zap1" d="M-48 -20 A52 52 0 0 1 -20 -48" fill="none" stroke="#C8442B" stroke-width="12" stroke-linecap="round"/>
+        <path id="fr-zap2" d="M48 20 A52 52 0 0 1 20 48" fill="none" stroke="#C8442B" stroke-width="12" stroke-linecap="round"/>
+        <circle r="8" fill="#4A2C1D"/>
+        <text y="96" font-size="12" text-anchor="middle" font-weight="800">TAMBOR</text>
+      </g>
+      <g transform="translate(250 100)">
+        <g id="fr-disco-gira"><circle r="66" fill="#BFB5A6" stroke="#4A2C1D" stroke-width="4"/>
+          <g stroke="#8A7F72" stroke-width="3"><line x1="-50" y1="0" x2="-30" y2="0"/><line x1="30" y1="0" x2="50" y2="0"/><line x1="0" y1="-50" x2="0" y2="-30"/><line x1="0" y1="30" x2="0" y2="50"/></g>
+          <circle r="22" fill="#F7DFAE" stroke="#4A2C1D" stroke-width="3"/></g>
+        <g id="fr-pinza"><rect x="44" y="-30" width="30" height="60" rx="8" fill="#C8442B" stroke="#4A2C1D" stroke-width="3"/></g>
+        <text y="96" font-size="12" text-anchor="middle" font-weight="800">DISCO</text>
+      </g>
+    </svg>
+    <div>
+      <div class="controles"><button class="btn rojo" id="fr-pedal">🦶 Pisa el freno (mantén)</button></div>
+      <div class="fase" id="fr-fase" style="margin-top:12px">80 km/h</div>
+      <p class="fase-txt" id="fr-txt">Suelta el pedal y las ruedas vuelven a girar libres.</p>
+      <div class="manual"><b>Truco del manual:</b> al montar una rueda, el pitón del tambor tiene que coincidir con un taladro pequeño de la llanta,
+        y los tornillos se aprietan en cruz, uno y su opuesto.</div>
+    </div>
+  </div>
+  <div class="real oculto" data-foto="frenos"><div class="marco"><img alt="Rueda de mi 850"><span>Una rueda de mi 850</span></div>
+    <p><b>Así es en el mío</b>Detrás de la llanta está el freno: ahí es donde se aprieta todo cuando pisas el pedal.</p></div>
+  <div class="versus">
+    <div class="v71"><h4>Mi 850 (1971)</h4>Frenos hidráulicos sin ayuda electrónica: el tacto del pedal depende solo de ti y del estado de las piezas.</div>
+    <div class="vhoy"><h4>Un coche de hoy</h4>Discos en las 4 ruedas, ABS que evita que se bloqueen, control de estabilidad y frenada de emergencia automática.</div>
+  </div>
+</section>
+
+<!-- ===================== JUEGO ===================== -->
+<section id="juego">
+  <div class="titulo"><div class="num">🔧</div><h2>Arregla el 850</h2></div>
+  <p class="intro">Mi coche tiene una avería. Tú eres el mecánico: <b>haz pruebas</b>, apunta lo que ves en el cuaderno y
+    <b>elige el arreglo</b>. Cuantas menos pruebas necesites, más estrellas.</p>
+  <div class="tarjeta">
+    <div class="taller">
+      <div>
+        <div class="sintoma"><div class="etq">El cliente dice:</div><div class="fase" id="jg-sintoma"></div></div>
+        <div class="etq" style="margin-bottom:6px">Pruebas <span class="contador" id="jg-cont"></span></div>
+        <div class="pruebas" id="jg-pruebas"></div>
+        <div class="etq" style="margin-top:16px">¿Qué arreglas?</div>
+        <div class="arreglos" id="jg-arreglos"></div>
+      </div>
+      <div>
+        <div class="cuaderno"><h4>Cuaderno de taller</h4><ul id="jg-log"></ul></div>
+        <div id="jg-final"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DIARIO ===================== -->
+<section id="diario">
+  <div class="titulo"><div class="num">📓</div><h2>Diario de restauración</h2></div>
+  <p class="intro">Todo lo de arriba está en mi garaje. Así va el mío:</p>
+  <div class="linea" id="diario-lista"></div>
+</section>
+
+<!-- ===================== PIEZAS ===================== -->
+<section id="piezas">
+  <div class="titulo"><div class="num">⚙</div><h2>Piezas que ya no existen</h2></div>
+  <p class="intro">El motor de un clásico aguanta. El plástico de 1971, no. Tengo una impresora 3D, así que
+    <b>cada semana mido, diseño e imprimo una pieza del 850</b> que ya no se fabrica. Gírala con el dedo y descárgala gratis si tienes uno.</p>
+  <div class="piezas" id="piezas-lista"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="franjas fina" style="margin:-34px -16px 26px"></div>
+  <h3>¿Te ha gustado?</h3>
+  <p id="pie-txt"></p>
+  <div class="compartir">
+    <button class="btn" id="copiar">🔗 Copiar enlace</button>
+    <a class="btn azul" id="compartir-li" href="#" target="_blank" rel="noopener">Compartir en LinkedIn</a>
+  </div>
+  <p class="mono" style="font-size:.78rem;margin-top:22px;opacity:.8">Esquemas simplificados con fines divulgativos. <span id="pie-sonido">Sonido del motor sintetizado.</span>
+    SEAT es una marca de su titular; esta web no tiene relación con la marca.</p>
+</footer>
+
+<div class="mando"><button class="btn" id="mando-llave">🔑 Arrancar</button><button class="btn" id="mando-sonido" title="Sonido">🔊</button></div>
+<div class="toast" id="toast"></div>
+
+<!-- ===================== DIBUJO DEL COCHE ===================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="carroceria850">
+      <ellipse cx="290" cy="206" rx="250" ry="10" fill="#4A2C1D" opacity=".25"/>
+      <path d="M40 150 C38 128 46 112 70 108 L150 100 C170 98 182 90 196 74 L222 46 C230 38 240 34 254 34 L372 34 C386 34 396 40 404 50 L432 92
+               C438 100 448 104 462 106 L530 114 C552 117 562 128 562 146 L562 166 C562 176 556 182 546 182 L40 182 C34 182 32 176 34 168 Z"
+            fill="#2C5FA8" stroke="#1D3F73" stroke-width="4"/>
+      <path d="M46 132 L556 132" stroke="#1D3F73" stroke-width="3"/>
+      <path d="M46 138 L556 138" stroke="#F4EAD5" stroke-width="2.5" opacity=".9"/>
+      <path d="M206 100 L232 56 C236 50 242 48 250 48 L300 48 L300 100 Z" fill="#CFE0EE" stroke="#1D3F73" stroke-width="3"/>
+      <path d="M312 48 L370 48 C378 48 384 52 388 58 L414 100 L312 100 Z" fill="#CFE0EE" stroke="#1D3F73" stroke-width="3"/>
+      <path d="M216 92 L238 58" stroke="#fff" stroke-width="4" opacity=".7"/>
+      <path d="M200 104 L200 176 M306 100 L306 176 M418 104 L418 176" stroke="#1D3F73" stroke-width="3"/>
+      <rect x="276" y="114" width="18" height="5" rx="2" fill="#E9E2D3" stroke="#1D3F73" stroke-width="1.5"/>
+      <rect x="390" y="114" width="18" height="5" rx="2" fill="#E9E2D3" stroke="#1D3F73" stroke-width="1.5"/>
+      <g stroke="#1D3F73" stroke-width="3"><line x1="470" y1="116" x2="530" y2="120"/><line x1="470" y1="124" x2="532" y2="127"/></g>
+      <circle cx="50" cy="126" r="9" fill="#F7DFAE" stroke="#1D3F73" stroke-width="3"/>
+      <rect x="550" y="122" width="10" height="16" rx="3" fill="#C8442B" stroke="#1D3F73" stroke-width="2"/>
+      <rect x="26" y="164" width="44" height="9" rx="4" fill="#E9E2D3" stroke="#4A2C1D" stroke-width="2"/>
+      <rect x="532" y="164" width="40" height="9" rx="4" fill="#E9E2D3" stroke="#4A2C1D" stroke-width="2"/>
+      <path d="M90 182 A36 36 0 0 1 162 182" fill="#1D3F73"/>
+      <path d="M402 182 A36 36 0 0 1 474 182" fill="#1D3F73"/>
+    </g>
+    <g id="rueda850">
+      <circle r="30" fill="#2b211b"/><circle r="17" fill="#E9E2D3" stroke="#4A2C1D" stroke-width="2"/>
+      <circle r="6" fill="#4A2C1D"/><rect x="-2" y="-16" width="4" height="10" fill="#4A2C1D"/><rect x="-2" y="6" width="4" height="10" fill="#4A2C1D"/>
+    </g>
+    <g id="coche850"><use href="#carroceria850"/>
+      <g transform="translate(126 182)"><use class="rueda-giro" href="#rueda850"/></g>
+      <g transform="translate(438 182)"><use class="rueda-giro" href="#rueda850"/></g></g>
+    <g id="coche850-estatico"><use href="#carroceria850"/>
+      <g transform="translate(126 182)"><use href="#rueda850"/></g>
+      <g transform="translate(438 182)"><use href="#rueda850"/></g></g>
+    <g id="interior850">
+      <rect x="62" y="104" width="78" height="40" rx="8" fill="none" stroke="#9ec3e8" stroke-width="3" stroke-dasharray="6 4"/>
+      <ellipse cx="100" cy="118" rx="30" ry="9" fill="none" stroke="#9ec3e8" stroke-width="3"/>
+      <rect x="350" y="92" width="80" height="30" rx="8" fill="#E8A92E" stroke="#fff" stroke-width="2.5" opacity=".9"/>
+      <path d="M430 104 L470 104 L478 88" stroke="#E8A92E" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
+      <rect x="452" y="86" width="86" height="66" rx="8" fill="#C8442B" stroke="#fff" stroke-width="2.5" opacity=".9"/>
+      <rect x="470" y="70" width="30" height="18" rx="4" fill="#E2702B" stroke="#fff" stroke-width="2"/>
+      <rect x="512" y="72" width="22" height="16" rx="3" fill="#2C5FA8" stroke="#fff" stroke-width="2"/>
+      <rect x="398" y="128" width="56" height="30" rx="6" fill="#5C7F4E" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="126" cy="182" r="22" fill="none" stroke="#E2702B" stroke-width="5" stroke-dasharray="6 4"/>
+      <circle cx="438" cy="182" r="22" fill="none" stroke="#E2702B" stroke-width="5" stroke-dasharray="6 4"/>
+    </g>
+  </defs>
+</svg>
+
+<script>
+const D=Object.assign({fotos:{},sonidos:{},puntosFoto:null,diario:[],piezas:[]},window.MI850||{});
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('ver');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('ver'),2400)};
+const visible=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
+function siExiste(src,cb,no){if(!src){no&&no();return}const i=new Image();i.onload=()=>cb(src,i);i.onerror=()=>no&&no();i.src=src}
+
+/* =================== SONIDO DEL MOTOR =================== */
+const MOTOR=(()=>{let ctx=null,master=null,nodos=null,on=false,mudo=false,thr=0,ultThr=0;const real={},aviso=[];
+ const esc=()=>aviso.forEach(x=>x(on));
+ ['arranque','ralenti','aceleron'].forEach(k=>{const src=(D.sonidos||{})[k];if(!src)return;const a=new Audio();a.preload='auto';
+   a.addEventListener('canplaythrough',()=>{real[k]=a;if(k==='ralenti')$('#pie-sonido').textContent='Sonido: mi 850 de verdad.'},{once:true});
+   if(k==='ralenti')a.loop=true;a.src=src});
+ function ac(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=mudo?0:1;master.connect(ctx.destination)}
+  if(ctx.state==='suspended')ctx.resume();return ctx}
+ function ruido(c){const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const s=c.createBufferSource();s.buffer=b;s.loop=true;return s}
+ function sintetizado(){const c=ac(),t=c.currentTime;
+  // motor de arranque: zumbido con compresiones
+  const st=c.createOscillator();st.type='sawtooth';st.frequency.value=110;const stg=c.createGain();stg.gain.value=0;
+  const stlfo=c.createOscillator();stlfo.frequency.value=5;const stlg=c.createGain();stlg.gain.value=.05;stlfo.connect(stlg).connect(stg.gain);
+  const stlp=c.createBiquadFilter();stlp.type='lowpass';stlp.frequency.value=900;st.connect(stlp).connect(stg).connect(master);
+  stg.gain.setValueAtTime(0,t);stg.gain.linearRampToValueAtTime(.08,t+.08);stg.gain.setValueAtTime(.08,t+1.05);stg.gain.linearRampToValueAtTime(0,t+1.25);
+  st.start(t);stlfo.start(t);st.stop(t+1.3);stlfo.stop(t+1.3);
+  // motor: explosiones a rpm/30 Hz (4 cilindros, 4 tiempos)
+  const f=850/30;const o1=c.createOscillator();o1.type='sawtooth';o1.frequency.value=f;
+  const o2=c.createOscillator();o2.type='square';o2.frequency.value=f/2;
+  const g1=c.createGain();g1.gain.value=.6;const g2=c.createGain();g2.gain.value=.22;
+  const sh=c.createWaveShaper();const cu=new Float32Array(256);for(let i=0;i<256;i++){cu[i]=Math.tanh(2.5*(i/128-1))}sh.curve=cu;
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=320;lp.Q.value=4;
+  const am=c.createGain();am.gain.value=.7;const lfo=c.createOscillator();lfo.frequency.value=f/2;const lg=c.createGain();lg.gain.value=.3;lfo.connect(lg).connect(am.gain);
+  const n=ruido(c);const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=700;const ng=c.createGain();ng.gain.value=.05;
+  const env=c.createGain();env.gain.value=0;
+  o1.connect(g1).connect(sh);o2.connect(g2).connect(sh);n.connect(bp).connect(ng).connect(sh);sh.connect(lp).connect(am).connect(env).connect(master);
+  [o1,o2,lfo,n].forEach(x=>x.start(t+1.0));
+  env.gain.setValueAtTime(0,t+1.0);env.gain.linearRampToValueAtTime(.5,t+1.15);env.gain.setTargetAtTime(.3,t+1.3,.4);
+  o1.frequency.setValueAtTime(f,t+1.0);o1.frequency.linearRampToValueAtTime(1500/30,t+1.35);o1.frequency.setTargetAtTime(f,t+1.4,.35);
+  lfo.frequency.setValueAtTime(f/2,t+1.0);lfo.frequency.linearRampToValueAtTime(1500/60,t+1.35);lfo.frequency.setTargetAtTime(f/2,t+1.4,.35);
+  nodos={o1,o2,lfo,n,lp,env}}
+ function sonar(a){a.currentTime=0;a.muted=mudo;a.play().catch(()=>{})}
+ function arrancar(){if(on)return;on=true;esc();ac();
+  if(real.arranque&&real.ralenti){sonar(real.arranque);real.arranque.onended=()=>{if(on)sonar(real.ralenti)}}
+  else if(real.ralenti)sonar(real.ralenti);
+  else sintetizado();
+  acelerar(thr)}
+ function parar(){if(!on)return;on=false;esc();
+  Object.values(real).forEach(a=>{a.pause();a.onended=null});
+  if(nodos&&ctx){const t=ctx.currentTime,n=nodos;n.env.gain.cancelScheduledValues(t);n.env.gain.setValueAtTime(n.env.gain.value,t);
+   n.env.gain.linearRampToValueAtTime(0,t+.5);[n.o1,n.o2,n.lfo].forEach(o=>{o.frequency.cancelScheduledValues(t);o.frequency.setValueAtTime(o.frequency.value,t);o.frequency.linearRampToValueAtTime(8,t+.5)});
+   [n.o1,n.o2,n.lfo,n.n].forEach(o=>o.stop(t+.6));nodos=null}}
+ function acelerar(x){thr=x;if(!on){ultThr=x;return}const rpm=850+x*4800;
+  if(nodos&&ctx){const t=ctx.currentTime+0.01,f=rpm/30;nodos.o1.frequency.setTargetAtTime(f,t,.18);nodos.o2.frequency.setTargetAtTime(f/2,t,.18);
+   nodos.lfo.frequency.setTargetAtTime(f/2,t,.18);nodos.lp.frequency.setTargetAtTime(320+x*1900,t,.2);nodos.env.gain.setTargetAtTime(.3+x*.25,t,.2)}
+  if(real.ralenti){real.ralenti.preservesPitch=false;real.ralenti.playbackRate=1+x*.9}
+  if(real.aceleron&&x-ultThr>.35)sonar(real.aceleron);
+  ultThr=x}
+ function silenciar(m){mudo=m;if(master)master.gain.value=m?0:1;Object.values(real).forEach(a=>a.muted=m)}
+ return {arrancar,parar,alternar:()=>on?parar():arrancar(),acelerar,silenciar,get on(){return on},get mudo(){return mudo},cambio:f=>aviso.push(f)};
+})();
+
+(()=>{const hero=$('#hero');
+ MOTOR.cambio(on=>{
+  $('#hero-llave').textContent=on?'■ Apagar':'🔑 Arráncalo';
+  $('#mando-llave').textContent=on?'■ Apagar':'🔑 Arrancar';$('#mando-llave').classList.toggle('encendido',on);
+  $('#ch-llave').textContent=on?'■ Apagar':'🔑 Gira la llave';$('#ch-fase').textContent=on?'Al ralentí':'Motor parado';
+  $('#c-pista').classList.toggle('oculto',on);
+  clearTimeout(hero.t);hero.classList.remove('en-marcha');
+  if(on){hero.classList.add('tiembla');hero.t=setTimeout(()=>{hero.classList.remove('tiembla');hero.classList.add('en-marcha')},1100)}
+  else hero.classList.remove('tiembla')});
+ ['#hero-llave','#mando-llave','#ch-llave'].forEach(s=>$(s).onclick=()=>MOTOR.alternar());
+ $('#mando-sonido').onclick=()=>{MOTOR.silenciar(!MOTOR.mudo);$('#mando-sonido').textContent=MOTOR.mudo?'🔇':'🔊'};
+})();
+
+/* =================== FOTOS REALES =================== */
+siExiste(D.fotos.tresCuartos,src=>{const f=$('#hero-foto');f.querySelector('img').src=src;f.classList.remove('oculto')});
+$$('.real[data-foto]').forEach(el=>siExiste(D.fotos[el.dataset.foto],src=>{el.querySelector('img').src=src;el.classList.remove('oculto')}));
+
+/* =================== DESPIECE =================== */
+(()=>{const sec=$('#despiece');
+ const P={carroceria:[0,-60],motor:[50,-30],cambio:[-50,40],deposito:[-10,-50],maletero:[-10,-50],asientos:[0,-40],r1:[-30,20],r2:[40,20]};
+ const pasos=[
+  [0,'Este es mi 850','Baja despacio y lo desmontamos pieza a pieza.',null],
+  [.14,'Fuera la carrocería','Debajo de la chapa hay muy poco: eso es lo bonito de un coche sencillo.',null],
+  [.42,'El motor va DETRÁS','Colgado por detrás del eje trasero. 843 cm³, 4 cilindros y refrigerado por agua.','motor'],
+  [.56,'Cambio y diferencial, juntos','Pegados al motor y entre las ruedas de atrás: no hace falta un árbol de transmisión largo.','cambio'],
+  [.70,'El depósito, también atrás','La gasolina recorre muy poco tubo hasta el carburador.','deposito'],
+  [.84,'Delante: el maletero','Con la rueda de repuesto. Y en cada rueda, su freno hidráulico.','maletero']];
+ const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+ function upd(){const r=sec.getBoundingClientRect();const tot=sec.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,-r.top/tot));
+  $('#dp-barra').style.width=(p*100)+'%';
+  const quita=ease((p-.10)/.2), abre=ease((p-.28)/.2);
+  let paso=pasos[0];pasos.forEach(x=>{if(p>=x[0])paso=x});
+  Object.entries(P).forEach(([k,[dx,dy]])=>{const el=$('#dp-'+k);const e=k==='carroceria'?quita:abre;
+   el.setAttribute('transform',`translate(${dx*e} ${dy*e})`);
+   if(k==='carroceria')el.style.opacity=1-quita;
+   else if(k==='r1'||k==='r2'){const resalta=!paso[3]||paso[3]==='maletero';el.style.opacity=resalta?1:.28}
+   else{const resalta=!paso[3]||paso[3]===k;el.style.opacity=(resalta?1:.28)*quita}});
+  $$('#dp-svg .dp-etq').forEach(t=>t.style.opacity=abre);
+  if($('#dp-tit').textContent!==paso[1]){$('#dp-tit').textContent=paso[1];$('#dp-txt').textContent=paso[2]}}
+ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();
+
+/* =================== RAYOS X =================== */
+(()=>{const caja=$('#xr-caja'),uno=$('#xr-uno'),dos=$('#xr-dos');
+ const INFO={
+  maletero:['Delante: el maletero','Como el motor va atrás, delante queda el maletero con la rueda de repuesto.','#despiece'],
+  deposito:['El depósito, también atrás','Cerca del motor: la gasolina recorre muy poco tubo hasta el carburador.','#carbu'],
+  motor:['El motor, colgado detrás','843 cm³ y 4 cilindros en línea, por detrás del eje trasero. Empuja directamente las ruedas de atrás.','#motor'],
+  carbu:['El carburador','Mezcla aire y gasolina sin electrónica, solo con la forma de un tubo. Va encima del motor.','#carbu'],
+  agua:['Refrigeración por agua','Bomba de agua movida por correa, termostato y radiador.','#agua'],
+  cambio:['Cambio y diferencial','La caja de 4 marchas y el diferencial van juntos, entre las ruedas traseras y delante del motor.','#cambio'],
+  frenos:['Frenos en cada rueda','Hidráulicos: el pedal empuja líquido que aprieta las zapatas o pastillas contra la rueda.','#frenos']};
+ const DIB={maletero:[16.8,52],deposito:[62,40],motor:[82.5,52],carbu:[80.8,30],agua:[87.2,31],cambio:[71,62],frenos:[21,79]};
+ let pos=DIB;
+ function puntos(){$$('.punto').forEach(p=>p.remove());
+  Object.entries(pos).forEach(([k,[x,y]])=>{if(!INFO[k])return;const b=document.createElement('button');b.className='punto';b.dataset.p=k;b.title=INFO[k][0];
+   b.style.left=x+'%';b.style.top=y+'%';b.onclick=e=>{e.stopPropagation();if(window.EDITANDO)return;$$('.punto').forEach(q=>q.classList.remove('activo'));b.classList.add('activo');
+    const d=INFO[k];$('#rayos-info').innerHTML=`<b style="font-family:Shrikhand;font-weight:400;font-size:1.3rem">${d[0]}</b><br>${d[1]} <a href="${d[2]}">Ver cómo funciona →</a>`};
+   caja.appendChild(b)});corta()}
+ function dibujo(){uno.innerHTML='<svg viewBox="0 0 600 230"><use href="#coche850-estatico"/></svg>';
+  dos.classList.add('dibujo');dos.innerHTML='<svg viewBox="0 0 600 230"><g opacity=".22"><use href="#coche850-estatico"/></g><use href="#interior850"/></svg>';puntos()}
+ function foto(src){uno.innerHTML=`<img src="${src}" alt="Mi SEAT 850 de lado">`;dos.classList.remove('dibujo');dos.innerHTML=`<img src="${src}" alt="">`;
+  pos=D.puntosFoto||DIB;puntos()}
+ function corta(){const v=+$('#xr-rango').value;dos.style.clipPath=`inset(0 ${100-v}% 0 0)`;$('#xr-asa').style.left=`calc(${v}% - 2px)`;
+  $$('.punto').forEach(p=>p.classList.toggle('apagado',parseFloat(p.style.left)>v+1))}
+ $('#xr-rango').oninput=corta;
+ let arr=false;const mover=e=>{const r=caja.getBoundingClientRect();$('#xr-rango').value=Math.round(Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100)));corta()};
+ caja.addEventListener('pointerdown',e=>{if(window.EDITANDO||e.target.classList.contains('punto'))return;arr=true;mover(e)});
+ addEventListener('pointermove',e=>{if(arr)mover(e)});addEventListener('pointerup',()=>arr=false);
+ dibujo();siExiste(D.fotos.lateral,foto);
+ // al llegar a la sección, barrido automático para que se entienda que se arrastra
+ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();let v=100;const t=setInterval(()=>{v-=2;$('#xr-rango').value=v;corta();if(v<=40)clearInterval(t)},16)}},{threshold:.6}).observe(caja);
+
+ if(/editar/.test(location.search)){window.EDITANDO=true;let sel='motor';const ed=document.createElement('div');ed.id='editor';
+  ed.innerHTML=`<b>Colocar puntos</b><p class="pista">Elige pieza y haz clic sobre la foto.</p><div id="ed-bts"></div><textarea id="ed-json"></textarea>
+   <button class="btn" id="ed-copiar">Copiar</button><p class="pista">Pégalo en <b>datos.js</b> sustituyendo el bloque puntosFoto.</p>`;document.body.appendChild(ed);
+  const pinta=()=>{$('#ed-bts').innerHTML='';Object.keys(INFO).forEach(k=>{const b=document.createElement('button');b.className='btn'+(k===sel?' on':'');b.textContent=k;
+    b.onclick=()=>{sel=k;pinta()};$('#ed-bts').appendChild(b)});
+   $('#ed-json').value='puntosFoto: {\n'+Object.keys(INFO).map(k=>`    ${k}: [${(pos[k]||[50,50]).join(', ')}]`).join(',\n')+'\n  },'};
+  setTimeout(()=>{$('#xr-rango').value=100;corta()},1200);
+  caja.addEventListener('click',e=>{const r=caja.getBoundingClientRect();const x=+((e.clientX-r.left)/r.width*100).toFixed(1),y=+((e.clientY-r.top)/r.height*100).toFixed(1);
+   pos={...pos,[sel]:[x,y]};puntos();pinta()});
+  $('#ed-copiar').onclick=()=>{navigator.clipboard?.writeText($('#ed-json').value);toast('Copiado')};pinta()}
+})();
+
+/* =================== MOTOR 4 TIEMPOS =================== */
+(()=>{const R=40,L=150,CX=160,CY=310;let ang=0,play=false,ult=0;
+ const fases=[['1 · Admisión','El pistón baja y la válvula de admisión se abre: entra mezcla de aire y gasolina.','#9ec3e8'],
+  ['2 · Compresión','Las dos válvulas cerradas. El pistón sube y aprieta la mezcla en un espacio diminuto.','#7aa6d6'],
+  ['3 · Explosión','¡Chispa! La mezcla arde, los gases se expanden y empujan el pistón hacia abajo. Este es el único tiempo que da fuerza.','#E2702B'],
+  ['4 · Escape','Se abre la válvula de escape. El pistón sube y expulsa los gases quemados al tubo de escape.','#b9ab9a']];
+ function dibuja(a){const th=(a%360)*Math.PI/180;const px=CX+R*Math.sin(th),py=CY-R*Math.cos(th);
+  const pistonY=CY-(R*Math.cos(th)+Math.sqrt(L*L-(R*Math.sin(th))**2));const top=pistonY-25;
+  $('#m-piston').setAttribute('transform',`translate(0 ${top-120})`);
+  const b=$('#m-biela');b.setAttribute('y1',pistonY);b.setAttribute('x2',px);b.setAttribute('y2',py);
+  $('#m-codo').setAttribute('x2',px);$('#m-codo').setAttribute('y2',py);$('#m-muneq').setAttribute('cx',px);$('#m-muneq').setAttribute('cy',py);
+  const gas=$('#m-gas');gas.setAttribute('height',Math.max(4,top-62));const f=Math.floor((a%720)/180);gas.setAttribute('fill',fases[f][2]);
+  const vA=f===0?Math.sin(((a%180)/180)*Math.PI)*12:0, vE=f===3?Math.sin(((a%180)/180)*Math.PI)*12:0;
+  $('#m-vadm').setAttribute('transform',`translate(0 ${vA})`);$('#m-vesc').setAttribute('transform',`translate(0 ${vE})`);
+  $('#m-adm').setAttribute('stroke',f===0?'#5C7F4E':'#bfc9b5');$('#m-esc').setAttribute('stroke',f===3?'#8A7F72':'#d8d0c4');
+  $('#m-chispa').setAttribute('opacity',(a%720)>=352&&(a%720)<392?1:0);
+  $('#m-fase').textContent=fases[f][0];$('#m-txt').textContent=fases[f][1];$('#m-fase').style.color=f===2?'#C8442B':''}
+ $('#m-giro').oninput=e=>{play=false;$('#m-play').textContent='▶ Cámara lenta';ang=+e.target.value;dibuja(ang);$('#m-rpm').textContent=''};
+ $('#m-play').onclick=()=>{play=!play;$('#m-play').textContent=play?'❚❚ Parar':'▶ Cámara lenta';$('#m-rpm').textContent=play?'≈ 60 rpm (de verdad, unas 850 al ralentí)':''};
+ function loop(t){const dt=Math.min(50,t-ult);ult=t;if(play&&visible($('#motor-svg'))){ang=(ang+dt*0.36)%720;$('#m-giro').value=Math.floor(ang);dibuja(ang)}requestAnimationFrame(loop)}
+ dibuja(0);requestAnimationFrame(loop);})();
+
+/* =================== CARBURADOR =================== */
+(()=>{const g=$('#c-particulas'),ns='http://www.w3.org/2000/svg';let parts=[],acel=10;
+ function nueva(){const c=document.createElementNS(ns,'circle');const fuel=Math.random()<.35;
+  const p={el:c,x:fuel?160+(Math.random()*30-15):100+Math.random()*120,y:fuel?172:20,fuel};c.setAttribute('r',fuel?3:2.6);
+  c.setAttribute('fill',fuel?'#E8A92E':'#2C5FA8');g.appendChild(c);parts.push(p)}
+ function upd(){acel=+$('#c-acel').value;$('#c-mariposa').setAttribute('transform',`translate(160 270) rotate(${-(90-acel*0.85)})`);
+  let f,t;if(acel<20){f='Ralentí';t='La mariposa casi cerrada: pasa poco aire y el motor gira tranquilo.'}
+  else if(acel<60){f='Circulando';t='Más aire pasa por el venturi, más rápido va… y más gasolina arrastra. Más mezcla = más fuerza.'}
+  else{f='¡A fondo!';t='Mariposa abierta del todo: máximo aire, máxima gasolina. El 850 da todo lo que tiene.'}
+  $('#c-fase').textContent=f;$('#c-txt').textContent=t;MOTOR.acelerar(acel/100)}
+ $('#c-acel').oninput=upd;upd();
+ let ult=0;function loop(t){const dt=Math.min(50,t-ult);ult=t;
+  if(visible($('#carbu-svg'))){const v=0.5+acel/25;const n=acel/100*1.4+0.15;if(Math.random()<n)nueva();if(Math.random()<n*.6&&acel>5)nueva();
+   parts.forEach(p=>{let sp=v*dt*0.06;if(p.y>130&&p.y<210)sp*=2.2;p.y+=sp;
+    if(!p.fuel){const m=p.y>120&&p.y<220?(1-Math.abs(p.y-170)/60):0;p.x+=(160-p.x)*0.04*m}
+    if(p.y>255&&p.y<285&&acel<10)p.y-=sp*0.85;p.el.setAttribute('cx',p.x);p.el.setAttribute('cy',p.y)});
+   parts=parts.filter(p=>{if(p.y>335){p.el.remove();return false}return true});
+   while(parts.length>160)parts.shift().el.remove()}
+  requestAnimationFrame(loop)}requestAnimationFrame(loop);})();
+
+/* =================== ENCENDIDO =================== */
+(()=>{const ns='http://www.w3.org/2000/svg',g=$('#ch-bujias');const bj=[];
+ [[300,60],[300,110],[300,160],[300,210]].forEach((p,i)=>{const gg=document.createElementNS(ns,'g');gg.setAttribute('transform',`translate(${p[0]} ${p[1]})`);
+  gg.innerHTML=`<rect x="-10" y="-14" width="20" height="28" rx="4" fill="#F4EAD5" stroke="#4A2C1D" stroke-width="2.5"/><text y="4">${i+1}</text>
+   <polygon class="ch" points="12,-4 24,-12 20,-2 30,-6 18,6 22,-2" fill="#E8A92E" stroke="#C8442B" stroke-width="1.5" opacity="0"/>`;g.appendChild(gg);bj.push(gg)});
+ let a=0,ult=0,ultimo=-1;
+ MOTOR.cambio(on=>{if(!on)bj.forEach(b=>b.querySelector('.ch').setAttribute('opacity',0))});
+ function loop(t){const dt=Math.min(50,t-ult);ult=t;if(MOTOR.on&&visible($('#ch-svg'))){a=(a+dt*0.25)%360;$('#ch-rotor').setAttribute('transform',`translate(200 170) rotate(${a})`);
+   const sector=Math.floor(((a+45)%360)/90);const cil=[1,3,4,2][sector];
+   if(sector!==ultimo){ultimo=sector;bj.forEach(b=>b.querySelector('.ch').setAttribute('opacity',0));const b=bj[cil-1].querySelector('.ch');b.setAttribute('opacity',1);
+    setTimeout(()=>b.setAttribute('opacity',0),120);$('#ch-txt').innerHTML=`Chispa en el cilindro <b>${cil}</b>. Orden: 1 · 3 · 4 · 2 (a cámara lenta: de verdad son unas 30 por segundo).`}}
+  requestAnimationFrame(loop)}requestAnimationFrame(loop);})();
+
+/* =================== REFRIGERACIÓN =================== */
+(()=>{let off=0,ult=0;function upd(){const t=+$('#ag-temp').value;const abierto=t>=85;
+  $('#ag-barra').setAttribute('width',Math.max(10,(t-20)/90*96));$('#ag-barra').setAttribute('fill',t>100?'#C8442B':t>=85?'#E8A92E':'#2C5FA8');
+  $('#ag-termo').setAttribute('fill',abierto?'#5C7F4E':'#E8A92E');
+  ['#ag-ida','#ag-vuelta'].forEach(s=>$(s).style.opacity=abierto?1:.15);$('#ag-corto').style.opacity=abierto?.25:1;
+  $('#ag-motor').setAttribute('fill',t>100?'#a52a16':'#C8442B');
+  let f,x;if(t<85){f=`${t} °C · en frío`;x='Termostato cerrado: el agua da vueltas solo por el motor, para que se caliente antes.'}
+  else if(t<=100){f=`${t} °C · temperatura buena`;x='El termostato se abre: el agua caliente va al radiador, se enfría con el aire y vuelve al motor.'}
+  else{f=`${t} °C · ¡se calienta!`;x='Demasiado: poca agua, correa floja, radiador sucio o termostato atascado. Para el coche antes de dañar la junta de culata.'}
+  $('#ag-fase').textContent=f;$('#ag-txt').textContent=x}
+ $('#ag-temp').oninput=upd;upd();
+ function loop(t){const dt=Math.min(50,t-ult);ult=t;if(visible($('#ag-svg'))){off-=dt*0.05;['#ag-ida','#ag-vuelta','#ag-corto'].forEach(s=>$(s).style.strokeDashoffset=off)}requestAnimationFrame(loop)}
+ requestAnimationFrame(loop);})();
+
+/* =================== CAMBIO =================== */
+(()=>{function engranaje(r,n,color){const pts=[];for(let i=0;i<n*2;i++){const a=i*Math.PI/n;const rr=i%2?r:r+8;
+   pts.push([Math.cos(a-Math.PI/(n*2))*rr,Math.sin(a-Math.PI/(n*2))*rr],[Math.cos(a+Math.PI/(n*2))*rr,Math.sin(a+Math.PI/(n*2))*rr])}
+  return `<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${color}" stroke="#4A2C1D" stroke-width="2.5"/><circle r="${r*0.35}" fill="#F7DFAE" stroke="#4A2C1D" stroke-width="2.5"/><rect x="-3" y="${-r*0.8}" width="6" height="${r*0.45}" fill="#4A2C1D"/>`}
+ const M={0:[0,'Punto muerto: el motor gira, pero no mueve las ruedas.'],1:[[26,64],'Primera: engranaje pequeño mueve uno grande. Mucha fuerza para arrancar y subir cuestas, poca velocidad.',30],
+  2:[[36,56],'Segunda: algo menos de fuerza, algo más de velocidad.',55],3:[[46,46],'Tercera: los engranajes se parecen. Para circular por ciudad y carretera.',85],
+  4:[[54,40],'Cuarta: el de salida es más pequeño. Poca fuerza, máxima velocidad: la marcha de la carretera.',120]};
+ let marcha=0,emb=false,a1=0,a2=0,ult=0,vel=0;
+ function pinta(){const d=M[marcha];const r=d[0]||[40,40];
+  $('#cb-g1').innerHTML=engranaje(r[0],Math.round(r[0]/4),'#2C5FA8');$('#cb-g2').setAttribute('transform',`translate(${110+r[0]+r[1]+8} 120)`);
+  $('#cb-g2').innerHTML=marcha?engranaje(r[1],Math.round(r[1]/4),'#E2702B'):'';$('#cb-txt').textContent=d[1];
+  $$('.palanca button').forEach(b=>b.classList.toggle('on',+b.dataset.m===marcha))}
+ $$('.palanca button').forEach(b=>b.onclick=()=>{if(marcha!==0&&+b.dataset.m!==0&&!emb)toast('¡Crrrrr! 😬 Pisa el embrague antes de cambiar');marcha=+b.dataset.m;pinta()});
+ const eb=$('#cb-embrague');const dn=()=>{emb=true;eb.classList.add('on');$('#cb-emb').textContent='EMBRAGUE PISADO: motor separado'};
+ const up=()=>{emb=false;eb.classList.remove('on');$('#cb-emb').textContent=''};
+ eb.addEventListener('pointerdown',dn);['pointerup','pointerleave','pointercancel'].forEach(e=>eb.addEventListener(e,up));
+ function loop(t){const dt=Math.min(50,t-ult);ult=t;if(visible($('#cb-svg'))){const d=M[marcha];a1+=dt*0.25;
+   $('#cb-g1').setAttribute('transform',`translate(110 120) rotate(${a1})`);
+   const obj=(marcha&&!emb)?d[2]:vel*0.995;vel+=(obj-vel)*0.03;
+   if(marcha&&!emb){const r=d[0];a2-=dt*0.25*r[0]/r[1];$('#cb-g2').setAttribute('transform',`translate(${110+r[0]+r[1]+8} 120) rotate(${a2})`)}
+   $('#cb-aguja').setAttribute('transform',`rotate(${-90+Math.min(120,vel)/120*180} 100 100)`)}
+  requestAnimationFrame(loop)}pinta();requestAnimationFrame(loop);})();
+
+/* =================== FRENOS =================== */
+(()=>{let pisado=false,vel=80,a=0,ult=0;const b=$('#fr-pedal');
+ const dn=()=>{pisado=true;b.classList.add('on')},up=()=>{pisado=false;b.classList.remove('on')};
+ b.addEventListener('pointerdown',dn);['pointerup','pointerleave','pointercancel'].forEach(e=>b.addEventListener(e,up));
+ function loop(t){const dt=Math.min(50,t-ult);ult=t;if(visible($('#fr-svg'))){
+   vel=pisado?Math.max(0,vel-dt*0.03):Math.min(80,vel+dt*0.012);a+=vel*dt*0.012;
+   $('#fr-tambor-gira').setAttribute('transform',`rotate(${a})`);$('#fr-disco-gira').setAttribute('transform',`rotate(${a})`);
+   const s=pisado?8:0;$('#fr-zap1').setAttribute('transform',`translate(${-s*.7} ${-s*.7})`);$('#fr-zap2').setAttribute('transform',`translate(${s*.7} ${s*.7})`);
+   $('#fr-pinza').setAttribute('transform',`translate(${pisado?-8:0} 0)`);$('#fr-fase').textContent=`${Math.round(vel)} km/h`;
+   $('#fr-txt').textContent=pisado?(vel>0?'Las zapatas rozan el tambor por dentro y las pastillas pellizcan el disco: la energía del movimiento se convierte en calor.':'Parado. Ahora suelta.'):'Suelta el pedal y las ruedas vuelven a girar libres.'}
+  requestAnimationFrame(loop)}requestAnimationFrame(loop);})();
+
+/* =================== JUEGO: ARREGLA EL 850 =================== */
+(()=>{
+ const PRUEBAS={luces:'💡 Encender las luces del cuadro',arranque:'🔑 Dar al arranque',bornes:'🔋 Mirar los bornes de la batería',chispa:'⚡ Comprobar la chispa en cada bujía',
+  gasolina:'⛽ ¿Llega gasolina al carburador?',olor:'👃 Oler el carburador',correa:'✋ Apretar la correa',agua:'💧 Mirar el nivel de agua',temp:'🌡️ Mirar la aguja de temperatura'};
+ const NORMAL={luces:'Se encienden con fuerza.',arranque:'Arranca.',bornes:'Limpios y bien apretados.',chispa:'Chispa azul en las 4 bujías.',gasolina:'Sí, llega gasolina.',
+  olor:'Huele normal.',correa:'Cede algo más de 1 cm: tensión correcta.',agua:'Nivel correcto.',temp:'En su sitio.'};
+ const ARREGLOS={bateria:'Limpiar los bornes y cargar la batería',platinos:'Limpiar y ajustar los platinos',filtro:'Cambiar el filtro de gasolina',
+  ahogado:'Esperar unos minutos y arrancar con el acelerador a fondo',correa:'Tensar la correa',cable:'Volver a encajar el cable de una bujía'};
+ const AVERIAS={
+  bateria:{s:'«Giro la llave y… nada. Ni un ruido.»',r:{luces:'Muy flojas, casi apagadas.',arranque:'Clac… y nada. No gira.',bornes:'¡Polvo blanco verdoso en el borne positivo y el cable baila!',
+    chispa:'No se puede ver: el motor ni gira.',gasolina:'No se puede saber: el motor no gira.',temp:'Ni se mueve: el motor está parado.'},x:'Bornes sulfatados: la corriente no llega al motor de arranque. Es la avería número uno de cualquier clásico.',ir:'#chispa'},
+  platinos:{s:'«El motor de arranque gira con ganas, pero no arranca.»',r:{arranque:'Gira bien, pero no prende.',chispa:'Ni una chispa en ninguna bujía.',temp:'Ni se mueve: el motor no llega a arrancar.'},
+    x:'Platinos sucios o mal separados: la bobina no recibe el «corte» que necesita para hacer saltar la chispa.',ir:'#chispa'},
+  filtro:{s:'«Ayer se paró de golpe en marcha y ahora gira, pero no arranca.»',r:{arranque:'Gira bien, pero no prende.',gasolina:'No llega nada. El filtro está negro de suciedad.',olor:'No huele nada a gasolina.',temp:'Ni se mueve: el motor no llega a arrancar.'},
+    x:'Filtro de gasolina atascado: hay chispa, pero no llega combustible. Sin gasolina no hay explosión.',ir:'#carbu'},
+  ahogado:{s:'«Lo he intentado arrancar muchas veces seguidas y ya no hay manera.»',r:{arranque:'Gira, tose una vez y nada.',olor:'¡Huele muchísimo a gasolina!',chispa:'Hay chispa, pero las bujías salen mojadas de gasolina.',temp:'Ni se mueve: el motor no llega a arrancar.'},
+    x:'Motor ahogado: tanta gasolina que la chispa no la enciende. Con el acelerador a fondo entra más aire y se seca.',ir:'#carbu'},
+  correa:{s:'«Arranca bien, pero a los 10 minutos la aguja de temperatura se va arriba.»',r:{arranque:'Arranca a la primera.',temp:'¡Casi en rojo!',correa:'Cede unos 3 cm: está floja y patina.'},
+    x:'Correa floja: la bomba de agua gira menos de lo que debe y el agua no circula. El manual dice: no más de 1–1,5 cm.',ir:'#agua'},
+  cable:{s:'«Arranca, pero va a tirones y tiembla al ralentí, como si le faltara fuerza.»',r:{arranque:'Arranca, pero tiembla mucho.',chispa:'Chispa en la 1, la 2 y la 4… en la 3, nada. Su cable está medio suelto.'},
+    x:'Un cable de bujía suelto: el motor va con 3 cilindros en vez de 4. Por eso tiembla.',ir:'#chispa'}};
+ let av,pruebas,fallos,hecho,ultima=null;
+ const nota=html=>{const li=document.createElement('li');li.innerHTML=html;$('#jg-log').appendChild(li)};
+ function nueva(){const ks=Object.keys(AVERIAS).filter(k=>k!==ultima);ultima=ks[Math.floor(Math.random()*ks.length)];av=ultima;pruebas=0;fallos=0;hecho=false;
+  $('#jg-sintoma').textContent=AVERIAS[av].s;$('#jg-log').innerHTML='';$('#jg-final').innerHTML='';
+  $('#jg-pruebas').innerHTML='';Object.entries(PRUEBAS).forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;
+   b.onclick=()=>{if(hecho)return;b.disabled=true;pruebas++;nota(`<b>${t.replace(/^\S+\s/,'')}:</b> ${AVERIAS[av].r[k]||NORMAL[k]}`);cont()};$('#jg-pruebas').appendChild(b)});
+  $('#jg-arreglos').innerHTML='';Object.entries(ARREGLOS).forEach(([k,t])=>{const b=document.createElement('button');b.textContent='🔧 '+t;
+   b.onclick=()=>{if(hecho)return;if(k===av)gana(b);else{fallos++;b.classList.add('mal');b.disabled=true;toast('No era eso… el coche sigue igual');
+    nota(`<b style="color:#C8442B">✗ ${t}:</b> sigue igual.`);cont()}};$('#jg-arreglos').appendChild(b)});
+  cont()}
+ function cont(){$('#jg-cont').textContent=`· ${pruebas} hechas${fallos?` · ${fallos} arreglo${fallos>1?'s':''} fallido${fallos>1?'s':''}`:''}`}
+ function gana(b){hecho=true;b.classList.add('bien');const coste=pruebas+fallos*2;const est=coste<=2?3:coste<=4?2:1;MOTOR.arrancar();
+  nota(`<b style="color:#5C7F4E">✓ ${b.textContent.slice(3)}:</b> ¡arranca y va fino!`);
+  const txt=`He arreglado el SEAT 850 de 1971 en ${pruebas} prueba${pruebas===1?'':'s'} ${'⭐'.repeat(est)} ¿Lo arreglas tú en menos?`;
+  $('#jg-final').innerHTML=`<div class="premio"><div class="estrellas">${'★'.repeat(est)}${'☆'.repeat(3-est)}</div>
+   <div class="fase">¡Arreglado!</div><p>${AVERIAS[av].x} <a href="${AVERIAS[av].ir}">Ver cómo funciona →</a></p>
+   <div class="controles" style="justify-content:center"><button class="btn" id="jg-otra">🔄 Otra avería</button><button class="btn azul" id="jg-comp">Compartir</button></div></div>`;
+  $('#jg-otra').onclick=()=>{MOTOR.parar();nueva()};
+  $('#jg-comp').onclick=()=>{navigator.clipboard?.writeText(txt+' '+url());toast('Copiado: pégalo donde quieras')}}
+ nueva()})();
+
+/* =================== DIARIO =================== */
+(()=>{const L=$('#diario-lista');(D.diario||[]).forEach(h=>{const d=document.createElement('div');d.className='hito '+(h.estado||'hecho');
+  d.innerHTML=`<div class="fecha">${h.fecha||''}${h.estado==='ahora'?(h.fecha?' · ':'')+'AHORA':''}</div><h3>${h.titulo}</h3><p>${h.texto||''}</p>`;
+  if(h.foto)siExiste(h.foto,src=>{const i=document.createElement('img');i.src=src;i.alt=h.titulo;d.appendChild(i)});L.appendChild(d)})})();
+
+/* =================== PIEZAS =================== */
+(()=>{if(!(D.piezas||[]).length){$('#piezas').style.display='none';$$('a[href="#piezas"]').forEach(a=>a.remove());return}
+ const L=$('#piezas-lista');const servido=location.protocol.startsWith('http');
+ (D.piezas||[]).forEach(p=>{const d=document.createElement('div');d.className='pieza';
+  d.innerHTML=`<span class="estado">${(p.estado||'').toUpperCase()}</span><h3 style="font-size:1.5rem;margin:8px 0">${p.nombre}</h3><p>${p.texto||''}</p>`;
+  if(p.stl){const v=document.createElement('div');v.className='visor';v.dataset.stl=p.stl;
+   v.innerHTML=servido?'<div class="aviso">Cargando la pieza en 3D…</div>':'<div class="aviso">Para verla en 3D, abre la web con <b>ver_local.cmd</b> (o ya publicada).</div>';d.appendChild(v);
+   const a=document.createElement('a');a.className='btn verde';a.href=p.stl;a.download='';a.textContent='⬇ Descargar STL';d.appendChild(a)}
+  if(p.foto)siExiste(p.foto,src=>{const i=document.createElement('img');i.className='foto';i.src=src;i.alt=p.nombre;d.appendChild(i)});
+  L.appendChild(d)});
+ const extra=document.createElement('div');extra.className='pieza';
+ extra.innerHTML='<span class="estado">SIGUIENTE</span><h3 style="font-size:1.5rem;margin:8px 0">¿Cuál necesitas tú?</h3><p>Si tienes un 850 o un 600 y te falta una pieza, cuéntamelo en LinkedIn y la ponemos en la lista.</p>';
+ L.appendChild(extra);
+ if(servido&&$$('.visor').length){const s=document.createElement('script');s.type='module';s.textContent=`
+  import * as THREE from 'three';import {STLLoader} from 'three/addons/loaders/STLLoader.js';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+  document.querySelectorAll('.visor').forEach(v=>{new STLLoader().load(v.dataset.stl,geo=>{v.innerHTML='';
+   const W=v.clientWidth,H=v.clientHeight;const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(devicePixelRatio);r.setSize(W,H);v.appendChild(r.domElement);
+   const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xfff4e0,0x4a2c1d,1.1));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(3,5,4);sc.add(dl);
+   geo.computeVertexNormals();geo.center();geo.computeBoundingSphere();const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x2C5FA8,roughness:.55,metalness:.1}));
+   m.rotation.x=-Math.PI/2;sc.add(m);const R=geo.boundingSphere.radius;const cam=new THREE.PerspectiveCamera(40,W/H,R/100,R*100);cam.position.set(R*1.8,R*1.4,R*2.2);
+   const c=new OrbitControls(cam,r.domElement);c.enableDamping=true;c.autoRotate=true;c.autoRotateSpeed=2.5;
+   (function a(){requestAnimationFrame(a);c.update();r.render(sc,cam)})();},undefined,()=>{v.innerHTML='<div class="aviso">No encuentro '+v.dataset.stl+'</div>'})});`;
+  document.body.appendChild(s)}})();
+
+/* =================== ¿CUÁNTAS RECUERDAS? =================== */
+(()=>{const R=[
+ ['⚡','El delco','El distribuidor de toda la vida. Lo de «delco» viene de una marca americana (Delco) que acabó dando nombre a la pieza.','La tapa cogía humedad o cardenillo y el coche no arrancaba las mañanas frías.','Encendido electrónico, sin piezas que giren.'],
+ ['🔩','Los platinos','Dos contactos dentro del delco que abrían y cerraban la corriente de la bobina para hacer la chispa.','Se picaban y se desajustaban: había que limpiarlos con una lima y ajustarlos cada pocos miles de kilómetros.','Un sensor electrónico hace lo mismo sin desgastarse.'],
+ ['📏','La galga','Un abanico de láminas de acero de distintos grosores para ajustar los platinos y las bujías.','Se perdía la lámina que necesitabas. Siempre.','Casi nadie la usa en casa: no queda nada que ajustar.'],
+ ['🔋','El condensador','Un cilindrito pegado a los platinos que los protegía de chispazos.','Si se estropeaba, los platinos se quemaban o el coche se quedaba sin chispa.','Desaparecido.'],
+ ['🎛️','El estárter («el aire»)','Un tirador en el salpicadero para arrancar en frío: «dale al aire».','Olvidarlo puesto: el coche gastaba más y acababa ahogándose.','Lo hace solo la inyección.'],
+ ['💦','Ahogar el motor','Demasiada gasolina en los cilindros a fuerza de darle al arranque.','El truco: esperar, pisar el acelerador a fondo sin tocar el aire y volver a probar.','La inyección no deja que pase.'],
+ ['🫸','Arrancarlo empujando','Batería sin fuerza: segunda metida, embrague pisado, unos empujan, sueltas el embrague… y arranca.','Las cuestas abajo se elegían para aparcar.','Con un automático o un eléctrico no se puede.'],
+ ['⚙️','La dinamo','La que fabricaba la electricidad del coche, movida por una correa.','Al ralentí cargaba poco: con las luces puestas en un atasco, la batería sufría.','El alternador, que carga incluso al ralentí.'],
+ ['📦','El regulador','Una cajita con relés que controlaba lo que cargaba la dinamo.','Se pegaban los contactos y o no cargaba, o cargaba de más.','Va dentro del alternador, electrónico.'],
+ ['🔦','La puesta a punto','Girar el delco para que la chispa saltara en el momento justo, con una lámpara estroboscópica… o de oído.','Mal hecha: el motor «picaba» o iba sin fuerza.','La decide la centralita en cada explosión.'],
+ ['⛽','Súper o normal','Las gasolinas de la época, con plomo. «Llénemelo de súper».','Al quitar el plomo, muchos dueños de clásicos empezaron a echar aditivo.','Sin plomo 95 o 98.'],
+ ['🔄','La manivela de la ventanilla','Para bajar la ventanilla había que darle vueltas. El gesto de la mano aún se entiende.','Se rompía el mecanismo y la ventanilla se caía dentro de la puerta.','Elevalunas eléctrico.'],
+ ['🧵','El cuentakilómetros de cable','Un cable que giraba desde las ruedas hasta la aguja del cuadro.','La aguja bailaba o chirriaba: tocaba engrasar o cambiar el cable.','Un sensor y una pantalla.'],
+ ['⏱️','El clic-clac del intermitente','Lo hacía un relé de verdad. Si iba más rápido de lo normal, había una bombilla fundida.','Bombillas fundidas y relés que se quedaban mudos.','En muchos coches el clic es un sonido grabado por un altavoz.'],
+ ['🌡️','«Se ha quemado la junta de culata»','La avería temida después de que el coche se calentara.','Humo blanco, agua que desaparece y factura grande.','Sigue existiendo, pero los avisos llegan antes.'],
+ ['🐢','El rodaje','Los primeros miles de kilómetros de un coche nuevo se conducían suave, sin pasar de ciertas vueltas.','Había quien ponía un cartel de «En rodaje» en la luna.','Apenas hace falta.']];
+ const K='mi850-recuerdo';let ok=new Set(JSON.parse(localStorage.getItem(K)||'[]'));
+ const notas=[[0,'Eres de la generación del ABS','Pregunta a tus padres 😄'],[5,'Lo has visto de cerca','Algún viaje en el asiento de atrás seguro que cuenta'],
+  [9,'Has olido la gasolina súper','Seguro que has empujado algún coche'],[13,'Te has manchado de grasa','Tienes una galga en algún cajón, reconócelo'],[16,'Leyenda del taller','Tú has ajustado platinos de oído']];
+ const L=$('#rc-fichas');
+ R.forEach(([ico,t,que,fallo,hoy],i)=>{const d=document.createElement('div');d.className='recuerdo';
+  d.innerHTML=`<div class="ico">${ico}</div><h3>${t}</h3><p>${que}</p><details><summary>Cómo fallaba y qué hay hoy</summary><p><b>Fallaba:</b> ${fallo}</p><p><b>Hoy:</b> ${hoy}</p></details>
+   <button class="btn si">✓ Me acuerdo</button>`;
+  const b=d.querySelector('.si');const pinta=()=>{d.classList.toggle('ok',ok.has(i));b.textContent=ok.has(i)?'✓ Me acuerdo (quitar)':'✓ Me acuerdo';b.classList.toggle('verde',ok.has(i))};
+  b.onclick=()=>{ok.has(i)?ok.delete(i):ok.add(i);localStorage.setItem(K,JSON.stringify([...ok]));pinta();marca()};pinta();L.appendChild(d)});
+ function marca(){const n=ok.size;$('#rc-n').textContent=`${n}/${R.length}`;let t=notas[0];notas.forEach(x=>{if(n>=x[0])t=x});
+  $('#rc-tit').innerHTML=n?`${t[1]}<small>${t[2]}</small>`:'Empieza a tocar<small>Tu nota sale aquí</small>'}
+ $('#rc-comp').onclick=()=>{navigator.clipboard?.writeText(`Me acuerdo de ${ok.size} de ${R.length} cosas de los coches de antes (delco, platinos, el aire…). ¿Cuántas recuerdas tú? ${url()}#recordar`);toast('Copiado: pégalo donde quieras')};
+ $('#rc-borrar').onclick=()=>{ok.clear();localStorage.removeItem(K);$$('.recuerdo').forEach(d=>{d.classList.remove('ok');const b=d.querySelector('.si');b.textContent='✓ Me acuerdo';b.classList.remove('verde')});marca()};
+ marca()})();
+
+/* =================== ARRANCAR UN CLÁSICO PARADO =================== */
+(()=>{const G=[
+ ['1 · Antes de tocar la llave','mirar',[
+  ['Mira debajo del coche','Manchas de aceite, agua o gasolina en el suelo te dicen por dónde pierde.'],
+  ['Revisa los tubos de gasolina de goma','Con los años se secan y se agrietan. Una fuga de gasolina cerca del motor es riesgo de incendio: si están duros o cuarteados, nuevos.',1],
+  ['Busca nidos y mordiscos','Los ratones adoran los coches parados: cables, filtro del aire y tubos.'],
+  ['Ten un extintor a mano','Para las primeras pruebas, siempre.',1]]],
+ ['2 · Aceite, agua y correa','',[
+  ['Cambia el aceite y el filtro','El aceite viejo pierde sus propiedades aunque el coche no ande.'],
+  ['Nivel de agua y manguitos','Que no falte agua (o anticongelante) y que los manguitos no estén cuarteados.'],
+  ['Tensión de la correa','En mi 850, según el manual: apretando con unos 10 kg no debe ceder más de 1–1,5 cm.']]],
+ ['3 · Gasolina','',[
+  ['Gasolina vieja, fuera','Con el tiempo se degrada y deja posos y barniz. Si lleva mucho parado, vacía el depósito.'],
+  ['Filtro de gasolina nuevo','Es barato y es lo primero que se atasca con los posos del depósito.'],
+  ['Mira la cuba del carburador','Si tiene posos, toca limpiarlo antes de arrancar.']]],
+ ['4 · Corriente y chispa','',[
+  ['Batería cargada y bornes limpios','El polvo blanco verdoso fuera, y los bornes bien apretados.'],
+  ['Platinos: límpialos y ajústalos','Con una lima fina y la galga, a la separación que diga el manual.'],
+  ['Tapa del delco y rotor','Sin grietas, sin humedad y sin cardenillo en los contactos.'],
+  ['Bujías','Sácalas, límpialas y comprueba su separación (o ponlas nuevas).']]],
+ ['5 · El primer giro','',[
+  ['Unas gotas de aceite en cada cilindro','Con las bujías fuera, para que los cilindros no giren en seco la primera vez.'],
+  ['Gira el motor a mano primero','Si gira suave, bien. Si se bloquea, NO fuerces con el arranque.',1],
+  ['Haz subir la presión de aceite','Con las bujías fuera y la bobina desconectada, da arranque a ratos cortos hasta que se apague el testigo de aceite.'],
+  ['Bujías puestas, aire y ¡arranque!','Déjalo al ralentí, sin acelerar a fondo, vigilando la temperatura y el testigo de aceite.']]],
+ ['6 · Antes de moverlo','',[
+  ['Frenos: el pedal tiene que estar firme','Los bombines se agarrotan con el tiempo. Sin frenos fiables, el coche no se mueve.',1],
+  ['Cambia el líquido de frenos','Absorbe humedad con los años y pierde eficacia.'],
+  ['Neumáticos: mira la fecha','En el lateral, 4 cifras (semana y año). Con muchos años, aunque tengan dibujo, se cambian.',1],
+  ['Luces, intermitentes y claxon','Que funcione todo antes de salir a la calle.'],
+  ['Primer paseo: corto y cerca de casa','Y al volver, mira otra vez debajo por si gotea algo.']]]];
+ const K='mi850-arranque';let ok=new Set(JSON.parse(localStorage.getItem(K)||'[]'));let total=0;const L=$('#ar-lista');
+ G.forEach(([t,,pasos],gi)=>{const g=document.createElement('div');g.className='lista-grupo';g.innerHTML=`<h3>${t}</h3>`;
+  pasos.forEach(([a,b,seg],pi)=>{total++;const id=gi+'-'+pi;const l=document.createElement('label');l.className='paso'+(seg?' ojo':'');
+   l.innerHTML=`<input type="checkbox"><div><b>${seg?'⚠️ ':''}${a}</b><small>${b}</small></div>`;const c=l.querySelector('input');c.checked=ok.has(id);l.classList.toggle('hecho',c.checked);
+   c.onchange=()=>{c.checked?ok.add(id):ok.delete(id);l.classList.toggle('hecho',c.checked);localStorage.setItem(K,JSON.stringify([...ok]));av()};g.appendChild(l)});
+  L.appendChild(g)});
+ function av(){const n=ok.size;$('#ar-n').textContent=`${n} de ${total}`+(n===total?' · ¡a rodar! 🎉':'');$('#ar-barra').style.width=(n/total*100)+'%';
+  if(n===total&&!av.hecho){av.hecho=true;MOTOR.arrancar();toast('¡Arranca! Disfrútalo 🚗')}}
+ $('#ar-imprimir').onclick=()=>print();
+ $('#ar-borrar').onclick=()=>{ok.clear();localStorage.removeItem(K);$$('#ar-lista input').forEach(c=>{c.checked=false;c.closest('.paso').classList.remove('hecho')});av.hecho=false;av()};
+ if(D.miPrimerArranque){$('#ar-mio-txt').textContent=D.miPrimerArranque;$('#ar-mio').classList.remove('oculto')}
+ av()})();
+
+/* =================== PIE Y COMPARTIR =================== */
+function url(){return location.href.split('?')[0].split('#')[0]}
+$('#pie-txt').innerHTML=`Lo ha hecho <b>${D.autor||'David'}</b>, ${D.edad||26} años, con su SEAT 850 de 1971.<br>Sigue la serie de las piezas en `+
+ (D.linkedin?`<a href="${D.linkedin}" target="_blank" rel="noopener">LinkedIn</a>.`:'LinkedIn.');
+$('#copiar').onclick=()=>{navigator.clipboard?.writeText(url());toast('Enlace copiado')};
+$('#compartir-li').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url());
+</script>
+</body>
+</html>
